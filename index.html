@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sacred Tundra Bowling — Bring ancient tundra bowlers closer to God</title>
+<meta name="description" content="A weather-confessional lighthouse of the Octopus Internet. Forecast Absolutions, Penitence Phonetics (Weathergrams), Luminous Hail Marys, and behind the third door: Tundra Bowler vs the Yeti.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎳%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   SACRED TUNDRA BOWLING — an oracle-built fever dream
+   ============================================================ */
+@font-face{font-family:'VT323';src:url('fonts/vt323.woff2') format('woff2');font-weight:400;font-display:swap;
+unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'VT323';src:url('fonts/vt323-latinext.woff2') format('woff2');font-weight:400;font-display:swap;
+unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Cormorant';src:url('fonts/cormorant.woff2') format('woff2');font-weight:600 700;font-style:normal;font-display:swap;}
+@font-face{font-family:'Cormorant';src:url('fonts/cormorant-italic.woff2') format('woff2');font-weight:600 700;font-style:italic;font-display:swap;}
+
+:root{
+  --void:#05080a; --bg:#0a0f12; --panel:#0e1519; --panel-2:#121b20; --line:#27343a; --line-2:#3a4a50;
+  --lead:#7c4a54; --lead-2:#a56b79; --lead-glow:#e0a3ae; --lead-deep:#3c242a;
+  --ice:#a9dbe6; --ice-dim:#6e99a4; --snow:#eef6f4; --dim:#8fa1a5; --text:#cfe0e2;
+  --signal:#ff4d4d; --acid:#d8e66a; --vine:#7fae6a;
+  --serif:'Cormorant',Georgia,'Times New Roman',serif;
+  --mono:'VT323','Courier New',monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--serif);font-size:19px;line-height:1.55;overflow-x:hidden;
+  cursor:crosshair;
+}
+a,button,textarea,label,input{cursor:pointer}
+textarea{cursor:text}
+img,svg{display:block;max-width:100%}
+::selection{background:var(--lead);color:#fff}
+a{color:var(--lead-glow)}
+:focus-visible{outline:2px dashed var(--acid);outline-offset:3px}
+
+/* ---- global CRT overlays ---- */
+body::before{
+  content:"";position:fixed;inset:0;z-index:900;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);
+  mix-blend-mode:multiply;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:901;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%);
+}
+.grain{position:fixed;inset:-50%;z-index:902;pointer-events:none;background:url('noise.png');opacity:.5;animation:grainShift .9s steps(3) infinite}
+@keyframes grainShift{0%{transform:translate(0,0)}33%{transform:translate(-2%,1%)}66%{transform:translate(1%,-2%)}100%{transform:translate(0,0)}}
+#tundra-snow{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+.wrap{width:min(1200px,92vw);margin-inline:auto;position:relative;z-index:2}
+main,header,footer{position:relative;z-index:2}
+
+/* ---- typography helpers ---- */
+.mono{font-family:var(--mono)}
+.kicker{font-family:var(--mono);font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lead-glow)}
+.kicker b{color:var(--acid);font-weight:400}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:700;line-height:1.02;letter-spacing:.01em}
+.sec{padding:84px 0 78px;position:relative}
+.sec + .sec{border-top:1px solid rgba(39,52,58,.7)}
+.sec-head{max-width:860px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(2.6rem,5.4vw,4.4rem);color:var(--snow);margin:6px 0 10px;text-transform:uppercase;letter-spacing:.03em}
+.sec-head h2 em{font-style:italic;color:var(--lead-glow);text-transform:none;letter-spacing:0;white-space:nowrap}
+.sec-head .sub{font-size:1.18rem;color:var(--dim);max-width:70ch;margin:0}
+.sec-head.center{text-align:center;margin-inline:auto}
+.sec-head.center .sub{margin-inline:auto}
+.ast{font-family:var(--mono);color:var(--lead-2);letter-spacing:.4em;font-size:1rem;margin:0 0 8px;text-align:center}
+
+/* ---- buttons ---- */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:1.35rem;line-height:1;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--snow);background:rgba(124,74,84,.12);
+  border:1px solid var(--lead-2);padding:7px 16px 8px;position:relative;transition:background .15s,color .15s,box-shadow .15s,transform .08s;
+}
+.btn::before{content:"[ "}
+.btn::after{content:" ]"}
+.btn:hover{background:var(--lead);color:#fff;box-shadow:0 0 22px rgba(160,107,121,.5)}
+.btn:active{transform:translateY(1px)}
+.btn.alt{border-color:var(--ice-dim);color:var(--ice);background:rgba(169,219,230,.06)}
+.btn.alt:hover{background:#26414a;box-shadow:0 0 22px rgba(169,219,230,.35)}
+.btn.ghost{border-color:var(--line-2);color:var(--dim)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+
+/* ---- panels ---- */
+.panel{
+  position:relative;background:linear-gradient(180deg,rgba(18,27,32,.94),rgba(9,14,17,.96));
+  border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 0 60px rgba(0,0,0,.35);
+}
+.panel-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:1.02rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lead-glow);
+  border-bottom:1px solid var(--line);background:rgba(124,74,84,.16);padding:4px 14px;
+}
+.panel-bar .dots{display:inline-flex;gap:5px}
+.panel-bar .dots i{width:7px;height:7px;border-radius:50%;background:var(--line-2);display:block}
+.panel-bar .dots i:first-child{background:var(--signal);animation:blinkSoft 2.2s infinite}
+.panel-bar .dots i:nth-child(2){background:var(--acid)}
+@keyframes blinkSoft{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---- ticker ---- */
+.ticker{background:var(--lead);color:#0b0d0e;border-bottom:1px solid #000;overflow:hidden;position:relative;z-index:10;padding:4px 0}
+.ticker-track{display:flex;gap:46px;white-space:nowrap;width:max-content;animation:ticker 42s linear infinite;font-family:var(--mono);font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase}
+.ticker-track b{font-weight:400;color:#ffe9d6}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+/* ---- masthead ---- */
+.masthead{padding:30px 0 0;text-align:center;position:relative;overflow:hidden}
+.masthead::before{content:"";position:absolute;left:50%;top:-210px;width:720px;height:520px;transform:translateX(-50%);
+  background:radial-gradient(ellipse,rgba(124,74,84,.34),transparent 68%);pointer-events:none}
+.domain-line{font-family:var(--mono);font-size:1.15rem;color:var(--dim);letter-spacing:.08em}
+.domain-line b{color:var(--lead-glow);font-weight:400}
+.masthead h1{
+  font-size:clamp(3.1rem,10vw,7.4rem);color:var(--snow);letter-spacing:.05em;text-transform:uppercase;line-height:.92;
+  margin:12px auto 10px;position:relative;display:inline-block;
+}
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;pointer-events:none;opacity:.72}
+.glitch::before{color:var(--ice);transform:translate(-2px,-1px);clip-path:inset(0 0 58% 0);animation:gl1 6s infinite steps(1)}
+.glitch::after{color:var(--lead-2);transform:translate(2px,1px);clip-path:inset(56% 0 0 0);animation:gl2 7.3s infinite steps(1)}
+@keyframes gl1{0%,92%,100%{transform:translate(-2px,-1px)}93%{transform:translate(-12px,-2px)}95%{transform:translate(4px,1px)}97%{transform:translate(-7px,0)}}
+@keyframes gl2{0%,89%,100%{transform:translate(2px,1px)}90%{transform:translate(11px,2px)}94%{transform:translate(-5px,-1px)}96%{transform:translate(8px,0)}}
+.creed{font-style:italic;font-size:clamp(1.3rem,2.4vw,1.8rem);color:var(--lead-glow);margin:0}
+.bulletin{display:inline-block;margin-top:16px;border:1px solid var(--line);background:rgba(9,14,17,.7);padding:5px 16px;font-family:var(--mono);font-size:1.08rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ice)}
+.bulletin span{color:var(--lead-glow);margin-right:10px}
+
+/* ---- nav ---- */
+.navbar{position:sticky;top:0;z-index:500;margin-top:26px;background:rgba(5,8,10,.9);backdrop-filter:blur(6px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;padding:6px 0}
+.nav-in a{font-family:var(--mono);font-size:1.12rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text);text-decoration:none;padding:4px 11px;border:1px solid transparent;white-space:nowrap}
+.nav-in a:hover{color:var(--snow);border-color:var(--lead-2);background:rgba(124,74,84,.22)}
+.nav-in a.primary{color:var(--lead-glow)}
+.nav-in a.anomaly{color:var(--ice-dim)}
+.nav-in a.anomaly:hover{color:var(--acid);border-color:var(--acid)}
+.nav-sep{color:var(--line-2);font-family:var(--mono);font-size:1.1rem;align-self:center;padding:0 3px}
+
+/* ---- gate ---- */
+.gate{position:fixed;inset:0;z-index:1000;background:#040607;display:grid;place-items:center;padding:20px;overflow:auto}
+.gate.hide{opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.gate-inner{width:min(640px,94vw);border:1px solid var(--lead-2);background:radial-gradient(circle at 50% 0,rgba(124,74,84,.35),transparent 62%),#070b0d;padding:34px 26px 28px;text-align:center;box-shadow:0 0 70px rgba(124,74,84,.35)}
+.gate h2{font-family:var(--mono);font-size:clamp(2.4rem,7vw,3.6rem);color:var(--signal);letter-spacing:.08em;text-shadow:0 0 24px rgba(255,77,77,.6);animation:blinkHard 1.15s steps(2) infinite}
+@keyframes blinkHard{0%,100%{opacity:1}50%{opacity:.55}}
+.gate .gate-danger{font-family:var(--mono);font-size:1.4rem;letter-spacing:.1em;color:var(--snow);margin:2px 0 18px}
+.gate p{font-family:var(--mono);font-size:1.35rem;line-height:1.35;color:var(--text);margin:.35em 0}
+.gate p.big{font-size:1.7rem;color:var(--lead-glow)}
+.gate-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.gate .skip{position:absolute;right:14px;bottom:12px;font-family:var(--mono);font-size:1rem;color:var(--dim);background:none;border:0;text-decoration:underline}
+
+/* ---- hero / station ---- */
+.hero{padding:56px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:stretch}
+.incant{padding:26px 28px 24px;display:flex;flex-direction:column;justify-content:space-between;background:
+  radial-gradient(circle at 85% 8%,rgba(224,163,174,.16),transparent 48%),linear-gradient(180deg,rgba(18,27,32,.95),rgba(8,12,14,.97));}
+.incant .poem{font-style:italic;font-size:clamp(1.5rem,2.7vw,2.2rem);line-height:1.28;color:var(--snow);margin:14px 0 10px;text-shadow:0 0 26px rgba(224,163,174,.25)}
+.incant .poem em{font-style:italic;color:var(--lead-glow);font-size:1.18em}
+.incant .poem .last{display:block;margin-top:.5em;color:var(--ice);font-style:normal;font-size:.86em;letter-spacing:.02em}
+.incant-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.clockbox{font-family:var(--mono);font-size:1.35rem;color:var(--acid);border:1px dashed var(--line-2);padding:4px 12px;letter-spacing:.08em}
+.clockbox small{display:block;font-size:.85rem;color:var(--dim);letter-spacing:.14em}
+.speak-note{font-family:var(--mono);font-size:1rem;color:var(--dim);letter-spacing:.04em}
+
+.station{display:flex;flex-direction:column}
+.station-body{padding:18px 20px 18px;position:relative;overflow:hidden;flex:1}
+/* rotating lighthouse beam inside station panel */
+.beam{position:absolute;right:-70px;top:-70px;width:330px;height:330px;border-radius:50%;pointer-events:none;opacity:.5;
+  background:conic-gradient(from 0deg,rgba(224,163,174,.0) 0deg,rgba(224,163,174,.42) 26deg,rgba(224,163,174,0) 58deg,rgba(169,219,230,0) 190deg,rgba(169,219,230,.22) 215deg,rgba(169,219,230,0) 245deg);
+  animation:sweep 9s linear infinite;filter:blur(1px)}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.lighthouse{position:relative;z-index:1;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:1.05rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lead-glow)}
+.lighthouse i{width:9px;height:9px;border-radius:50%;background:var(--signal);box-shadow:0 0 12px var(--signal);animation:blinkSoft 1.6s infinite;display:block}
+.readouts{list-style:none;margin:14px 0 0;padding:0;position:relative;z-index:1}
+.readouts li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dotted rgba(143,161,165,.3);padding:7px 0;font-family:var(--mono);font-size:1.22rem;letter-spacing:.03em}
+.readouts li span{color:var(--dim);text-transform:uppercase}
+.readouts li b{font-weight:400;color:var(--snow);text-align:right}
+.readouts li b.warn{color:var(--acid)}
+.readouts li b.lead{color:var(--lead-glow)}
+.station-note{font-family:var(--mono);font-size:1.02rem;color:var(--dim);margin:12px 0 0;position:relative;z-index:1;line-height:1.35}
+
+/* ---- forecast ---- */
+.forecast-zone{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+.abs-display{padding:24px 26px 20px;min-height:190px;display:flex;flex-direction:column;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.abs-display::before{content:"✦";position:absolute;left:18px;top:12px;color:var(--lead-2);font-size:1.2rem}
+.abs-display::after{content:"✦";position:absolute;right:18px;bottom:12px;color:var(--lead-2);font-size:1.2rem}
+#absText{font-style:italic;font-size:clamp(1.55rem,2.7vw,2.15rem);line-height:1.3;color:var(--snow);text-shadow:0 0 24px rgba(224,163,174,.25);transition:opacity .2s}
+#absText.flick{opacity:0}
+.abs-meta{font-family:var(--mono);font-size:1.02rem;color:var(--dim);letter-spacing:.08em;margin-top:12px;text-transform:uppercase}
+.abs-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;justify-content:center}
+.abs-log{font-family:var(--mono);font-size:1rem;color:var(--ice-dim);text-align:center;margin-top:10px;min-height:1.2em}
+.forecast-list{padding:8px 0 6px}
+.fline{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px dotted rgba(143,161,165,.25);color:var(--text);font-family:var(--serif);font-size:1.18rem;font-style:italic;padding:10px 16px;transition:.15s}
+.fline:hover,.fline.on{background:rgba(124,74,84,.24);color:var(--snow)}
+.fline .g{font-family:var(--mono);font-style:normal;color:var(--lead-glow);font-size:1.15rem;flex-shrink:0;width:74px;letter-spacing:.04em}
+
+/* ---- weathergrams ---- */
+.wg-zone{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.confess{display:flex;flex-direction:column;padding:0}
+.confess-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.confess label{font-family:var(--mono);font-size:1.12rem;letter-spacing:.09em;text-transform:uppercase;color:var(--lead-glow)}
+#sin{width:100%;min-height:150px;resize:vertical;background:#080c0e;border:1px solid var(--line-2);color:var(--snow);font-family:var(--mono);font-size:1.25rem;line-height:1.35;padding:12px 14px;letter-spacing:.02em}
+#sin:focus{border-color:var(--lead-2);outline:none;box-shadow:0 0 0 2px rgba(124,74,84,.3)}
+#sin::placeholder{color:#526166}
+.confess-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sorry-zone{position:relative;padding-bottom:6px}
+.sorry-note{font-family:var(--mono);font-size:.98rem;color:var(--dim);margin:2px 0 0;min-height:1.3em}
+.puddle{position:absolute;left:50%;bottom:-16px;width:82px;height:34px;transform:translateX(-50%) scaleY(0);transform-origin:top center;
+  background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,.85),rgba(10,14,16,.55) 55%,transparent 72%);
+  filter:blur(1px);transition:transform 1.4s cubic-bezier(.2,.7,.3,1),opacity 1.4s;opacity:0;pointer-events:none}
+.puddle.drip{transform:translateX(-50%) scaleY(1);opacity:1;pointer-events:auto;cursor:help}
+.puddle.hide{transform:translateX(-50%) scaleY(.1);opacity:0;pointer-events:none}
+.puddle-label{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);font-family:var(--mono);font-size:.92rem;color:var(--dim);letter-spacing:.08em;white-space:nowrap;opacity:0;transition:opacity .4s}
+.puddle.drip + .puddle-label{opacity:.9}
+.telegram{padding:0;display:flex;flex-direction:column;background:
+  repeating-linear-gradient(180deg,rgba(224,163,174,.045) 0 31px,transparent 31px 32px),linear-gradient(180deg,#101a1c,#0a1113);}
+#tgOut{margin:0;padding:18px 20px 20px;font-family:var(--mono);font-size:1.24rem;line-height:1.42;color:var(--snow);white-space:pre-wrap;word-break:break-word;min-height:300px;letter-spacing:.02em;flex:1}
+#tgOut .cursor{display:inline-block;width:10px;height:1.05em;background:var(--lead-glow);vertical-align:-2px;animation:blinkHard .8s steps(2) infinite}
+.tg-stamp{font-family:var(--mono);font-size:.95rem;color:var(--lead-2);padding:0 20px 14px;letter-spacing:.12em;text-transform:uppercase}
+
+/* ---- glitch flash overlay ---- */
+.rec-flash{position:fixed;inset:0;z-index:990;background:rgba(3,5,6,.55);display:none;place-items:center;pointer-events:none}
+.rec-flash.on{display:grid;animation:recFlicker .09s steps(2) infinite}
+.rec-flash span{font-family:var(--mono);font-size:clamp(1.5rem,4vw,2.6rem);color:var(--signal);letter-spacing:.12em;text-shadow:0 0 24px rgba(255,77,77,.7);border:2px solid var(--signal);padding:10px 22px;background:rgba(0,0,0,.7);text-transform:uppercase}
+@keyframes recFlicker{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ---- hail marys ---- */
+.mary-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mary{position:relative;display:flex;flex-direction:column;text-align:left;gap:8px;padding:26px 26px 20px;border:1px solid var(--lead-2);color:var(--text);
+  background:radial-gradient(circle at 50% 0,rgba(224,163,174,.18),transparent 62%),linear-gradient(180deg,#121a1e,#0a1013);transition:box-shadow .2s,border-color .2s;font-family:var(--serif);overflow:hidden}
+.mary:hover{box-shadow:0 0 34px rgba(224,163,174,.35);border-color:var(--lead-glow)}
+.mary .lit{font-family:var(--mono);font-size:1.05rem;letter-spacing:.14em;color:var(--acid);text-transform:uppercase}
+.mary p{font-style:italic;font-size:clamp(1.4rem,2.3vw,1.85rem);line-height:1.25;color:var(--snow);margin:0;text-shadow:0 0 22px rgba(224,163,174,.3)}
+.mary small{font-family:var(--mono);font-size:1rem;color:var(--dim);letter-spacing:.06em;margin-top:auto}
+.mary .halo{position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;border:1px dashed rgba(224,163,174,.3);animation:spinSlow 16s linear infinite;pointer-events:none}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.mary.hiss{animation:hissShake .4s steps(2)}
+@keyframes hissShake{0%,100%{transform:none}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,1px)}}
+.mary.lit-flash p{animation:litFlick .5s steps(3)}
+@keyframes litFlick{0%,100%{opacity:1}20%{opacity:.2}40%{opacity:1}60%{opacity:.35}}
+.hiss-count{font-family:var(--mono);font-size:1rem;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-top:14px;text-align:center}
+
+/* ---- THIRD DOOR / TUNDRA BOWLER ---- */
+.lore{font-size:1.2rem;color:var(--text);max-width:82ch;margin:0 0 8px}
+.lore em{color:var(--lead-glow)}
+.rules{font-family:var(--mono);font-size:1.16rem;line-height:1.42;color:var(--dim);max-width:92ch;margin:10px 0 22px;border-left:2px solid var(--lead);padding-left:14px}
+.rules b{color:var(--snow);font-weight:400}
+.game{user-select:none}
+.scoreboard{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:#070c0e}
+.sb-cell{padding:9px 12px 7px;border-right:1px solid var(--line);text-align:center}
+.sb-cell:last-child{border-right:0}
+.sb-cell span{display:block;font-family:var(--mono);font-size:.95rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.sb-cell b{font-family:var(--mono);font-size:2rem;font-weight:400;color:var(--acid);text-shadow:0 0 14px rgba(216,230,106,.45);line-height:1.1}
+.sb-cell b.warn{color:var(--signal);text-shadow:0 0 14px rgba(255,77,77,.5)}
+.sb-cell b.lead{color:var(--lead-glow);text-shadow:0 0 14px rgba(224,163,174,.45)}
+.lane{position:relative;height:440px;overflow:hidden;background:
+  radial-gradient(ellipse at 50% -10%,#1b313a 0%,#0d1a20 45%,#060b0e 100%);}
+.lane::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:repeating-linear-gradient(90deg,rgba(169,219,230,.045) 0 1px,transparent 1px 84px);}
+.lane::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;z-index:2;
+  background:radial-gradient(ellipse at 50% 115%,rgba(169,219,230,.22),rgba(6,11,14,0) 65%);}
+.lane-tag{position:absolute;left:14px;top:10px;z-index:8;font-family:var(--mono);font-size:1rem;color:var(--dim);letter-spacing:.09em;text-transform:uppercase}
+.lane-tag b{color:var(--signal);font-weight:400}
+.lane-msg{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:8;font-family:var(--mono);font-size:1.16rem;color:var(--snow);letter-spacing:.05em;text-align:center;background:rgba(4,7,9,.72);border:1px solid var(--line);padding:3px 14px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;transition:opacity .2s}
+.lane-msg.good{color:var(--acid);border-color:rgba(216,230,106,.5)}
+.lane-msg.bad{color:var(--signal);border-color:rgba(255,77,77,.5)}
+.far{position:absolute;left:0;right:0;top:0;height:150px;z-index:0;background:
+  linear-gradient(180deg,rgba(169,219,230,.07),transparent 70%);}
+.far svg{width:100%;height:100%}
+.yeti{position:absolute;right:3%;bottom:96px;width:min(230px,36%);z-index:3;opacity:.94;filter:drop-shadow(0 0 20px rgba(169,219,230,.22));transform-origin:bottom center;transition:transform .3s}
+.yeti .eye{fill:var(--signal);animation:yetiEye 5.2s infinite}
+@keyframes yetiEye{0%,90%,100%{opacity:1}93%{opacity:.05}96%{opacity:1}}
+.yeti.hurl{animation:yetiHurl .8s ease-in-out}
+@keyframes yetiHurl{0%,100%{transform:none}35%{transform:translate(-8px,-10px) rotate(-5deg)}60%{transform:translate(6px,4px) rotate(3deg)}}
+.yeti.roar{animation:yetiRoar .7s steps(2) infinite}
+@keyframes yetiRoar{0%,100%{transform:scale(1)}50%{transform:scale(1.06) translateY(-4px)}}
+.yeti-ball{position:absolute;right:16%;top:150px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fb4ba,#1c282d 65%,#05080a);z-index:4;opacity:0;pointer-events:none}
+.yeti-ball.fly{animation:yetiThrow .75s cubic-bezier(.3,.1,.7,1) forwards}
+@keyframes yetiThrow{0%{opacity:1;transform:translate(0,0) scale(.7)}70%{opacity:1}100%{opacity:0;transform:translate(-32vw,190px) scale(1.15)}}
+.ball{position:absolute;left:50%;top:58px;width:56px;height:56px;margin-left:-28px;border-radius:50%;z-index:6;
+  background:radial-gradient(circle at 32% 28%,#8a9ea5,#243137 58%,#070b0d 95%);
+  box-shadow:inset -6px -8px 12px rgba(0,0,0,.7),0 0 22px rgba(169,219,230,.22);
+  transition:transform .72s cubic-bezier(.33,.62,.36,1);}
+.ball::before{content:"";position:absolute;left:17px;top:12px;width:9px;height:9px;border-radius:50%;background:#0a0e10;box-shadow:13px 11px 0 -2px #0a0e10,1px 23px 0 -3px #0a0e10}
+.ball.air{transition:none}
+.ball.swallowed{animation:ballGone .55s ease-in forwards}
+@keyframes ballGone{0%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:1}70%{transform:translate(var(--dx),var(--dy)) scale(.55);opacity:.8}100%{transform:translate(var(--dx),calc(var(--dy) + 22px)) scale(.12);opacity:0}}
+.ball.strike{animation:ballStrike .5s ease-out}
+@keyframes ballStrike{0%{box-shadow:0 0 0 rgba(216,230,106,0)}40%{box-shadow:0 0 48px 10px rgba(216,230,106,.85)}100%{box-shadow:0 0 20px rgba(169,219,230,.22)}}
+.holes{position:absolute;left:0;right:0;bottom:0;z-index:5;height:128px;display:flex;justify-content:space-around;align-items:flex-end;padding:0 3% 22px}
+.hole{position:relative;width:82px;height:82px;border-radius:50%;border:2px solid rgba(169,219,230,.42);color:var(--snow);font-family:var(--mono);font-size:2.1rem;padding:0;
+  background:radial-gradient(circle at 50% 32%,#12232a 0%,#071115 55%,#020405 100%);
+  box-shadow:inset 0 10px 18px #000,0 0 16px rgba(169,219,230,.12);display:grid;place-items:center;transition:transform .18s,border-color .18s,box-shadow .18s;}
+.hole span{transform:translateY(-3px);pointer-events:none}
+.hole:hover{transform:translateY(-6px);border-color:var(--ice)}
+.hole.sel{transform:translateY(-12px);border-color:var(--acid);box-shadow:inset 0 10px 18px #000,0 0 26px rgba(216,230,106,.55)}
+.hole.sel::after{content:"▼ AIM";position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:.8rem;color:var(--acid);letter-spacing:.1em;white-space:nowrap}
+.hole.hit{animation:holeHit .6s ease-out}
+@keyframes holeHit{0%{box-shadow:0 0 0 0 rgba(216,230,106,.9),inset 0 10px 18px #000}100%{box-shadow:0 0 0 28px rgba(216,230,106,0),inset 0 10px 18px #000}}
+.hole.miss{animation:holeMiss .5s ease-out}
+@keyframes holeMiss{0%{border-color:var(--signal);box-shadow:0 0 0 0 rgba(255,77,77,.8),inset 0 10px 18px #000}100%{box-shadow:0 0 0 22px rgba(255,77,77,0),inset 0 10px 18px #000}}
+.hole.new{animation:holeRoll .35s ease-out}
+@keyframes holeRoll{0%{transform:translateY(-14px) scale(.85);opacity:.3}100%{transform:none;opacity:1}}
+.lane-snow{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.55;transition:opacity .3s}
+.lane.storm .lane-snow{opacity:1}
+.lane-snow i{position:absolute;top:-10px;width:3px;height:3px;background:var(--snow);border-radius:50%;opacity:.7;animation:fall linear infinite}
+.lane.storm .lane-snow i{animation-duration:.55s !important;width:4px;height:4px}
+@keyframes fall{to{transform:translate(var(--drift,0px),470px)}}
+.lane.storm{animation:laneShake .5s steps(2)}
+@keyframes laneShake{0%,100%{transform:none}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,2px)}}
+.wolves{position:absolute;left:14px;bottom:152px;z-index:7;font-family:var(--mono);font-size:.98rem;color:var(--dim);letter-spacing:.08em;opacity:0;transition:opacity .6s;text-transform:uppercase}
+.wolves.on{opacity:.85}
+.game-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-top:1px solid var(--line);background:rgba(7,12,14,.8)}
+.game-controls .hint{font-family:var(--mono);font-size:1rem;color:var(--dim);letter-spacing:.03em;line-height:1.3}
+.game-log{font-family:var(--mono);font-size:1.1rem;color:var(--dim);border-top:1px dashed var(--line);padding:9px 16px 12px;min-height:44px;line-height:1.4}
+.game-log b{color:var(--lead-glow);font-weight:400}
+.game-over{position:absolute;inset:0;z-index:30;background:rgba(3,6,8,.9);backdrop-filter:blur(3px);display:grid;place-items:center;padding:22px;text-align:center}
+.game-over[hidden]{display:none}
+.game-over .go-box{max-width:520px}
+.game-over h3{font-family:var(--mono);font-size:clamp(2.2rem,6vw,3.6rem);color:var(--signal);letter-spacing:.12em;text-shadow:0 0 26px rgba(255,77,77,.65);margin-bottom:8px;font-weight:400}
+.game-over.win h3{color:var(--acid);text-shadow:0 0 26px rgba(216,230,106,.6)}
+.game-over p{font-size:1.15rem;color:var(--text);margin:.4em 0}
+.game-over .go-btns{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ---- five halls ---- */
+.halls-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.hall{grid-column:span 2;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(18,27,32,.94),rgba(9,14,17,.96));border:1px solid var(--line);box-shadow:0 16px 36px rgba(0,0,0,.45);transition:border-color .2s,box-shadow .2s}
+.hall:hover{border-color:var(--line-2);box-shadow:0 20px 44px rgba(0,0,0,.55)}
+.hall.half{grid-column:span 3}
+.hall-head{padding:13px 16px 11px;border-bottom:1px solid var(--line);background:rgba(124,74,84,.1)}
+.hall-head .k{font-family:var(--mono);font-size:.98rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lead-glow)}
+.hall-head h3{font-size:1.7rem;color:var(--snow);margin:2px 0 3px;text-transform:uppercase;letter-spacing:.04em}
+.hall-head p{margin:0;font-family:var(--mono);font-size:1.02rem;color:var(--dim);line-height:1.32}
+.hall-stage{position:relative;flex:1;min-height:236px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,rgba(169,219,230,.07),transparent 65%),#070c0f}
+.hall-foot{padding:12px 16px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.hall-stat{font-family:var(--mono);font-size:1rem;color:var(--dim);letter-spacing:.05em}
+.hall-stat b{color:var(--ice);font-weight:400}
+
+/* hall 1: vinyl vegetation */
+.vinyl{position:relative;width:150px;height:150px;margin-top:8px}
+.vinyl .disc{position:absolute;inset:0;border-radius:50%;
+  background:repeating-radial-gradient(circle at 50% 50%,#0a0d0e 0 2px,#191f22 2px 4px);
+  box-shadow:0 0 0 2px #202a2e,0 0 24px rgba(0,0,0,.7);animation:spin 3.6s linear infinite}
+.vinyl .disc::before{content:"";position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle,#d8e66a 0 22%,#7c4a54 23% 100%);box-shadow:inset 0 0 10px rgba(0,0,0,.5)}
+.vinyl .disc::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;background:#05080a;border-radius:50%;transform:translate(-50%,-50%)}
+.vinyl .tonearm{position:absolute;right:-30px;top:-10px;width:7px;height:110px;background:linear-gradient(#bfe6ef,#476067);transform-origin:top center;transform:rotate(22deg);border-radius:4px;box-shadow:0 0 8px rgba(0,0,0,.6)}
+.vinyl .tonearm::after{content:"";position:absolute;bottom:-9px;left:-6px;width:19px;height:15px;background:var(--lead-glow);border-radius:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vines{position:absolute;inset:0;pointer-events:none}
+.vines path{fill:none;stroke:var(--vine);stroke-width:3;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340;transition:stroke-dashoffset 1.3s ease;filter:drop-shadow(0 0 4px rgba(127,174,106,.6))}
+.vines path.on{stroke-dashoffset:0}
+.vines circle{fill:#cfe68a;opacity:0;transition:opacity .5s}
+.vines circle.on{opacity:1}
+.leaf{position:absolute;font-size:1rem;opacity:0;transition:opacity .5s,transform .8s;transform:scale(.4)}
+.leaf.on{opacity:1;transform:scale(1)}
+
+/* hall 2: dynamite dentures */
+.dentures{position:relative;width:190px;height:120px}
+.dentures svg{width:100%;height:100%;overflow:visible}
+.dentures .gum{fill:#b9828d}
+.dentures .tooth{fill:#eef6f4;stroke:#9fb2b5;stroke-width:1}
+.dentures.boom .tooth,.dentures.boom .gum{animation:toothFly .95s cubic-bezier(.2,.6,.4,1) forwards}
+.dentures.boom .tooth:nth-child(2n){animation-name:toothFly2}
+@keyframes toothFly{to{transform:translate(var(--tx,0),var(--ty,-70px)) rotate(var(--rot,40deg));opacity:0}}
+@keyframes toothFly2{to{transform:translate(calc(var(--tx,0) * -1),var(--ty,-50px)) rotate(calc(var(--rot,40deg) * -1));opacity:0}}
+.dentures.boom{animation:dentureShake .18s steps(2) 2}
+@keyframes dentureShake{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-2px)}}
+.rec-tag{position:absolute;right:10px;top:10px;font-family:var(--mono);font-size:.95rem;color:var(--signal);letter-spacing:.12em;opacity:.35}
+.rec-tag.on{opacity:1;animation:blinkHard .7s steps(2) infinite}
+
+/* hall 3: gravel gaze gallery */
+.gravel-stage{position:relative;width:88%;height:200px}
+.gravel-stage .stone{position:absolute;border:0;padding:0;background:radial-gradient(circle at 35% 30%,#9aa7aa,#4a5559 55%,#242c2f 100%);box-shadow:0 4px 10px rgba(0,0,0,.6),inset -3px -4px 8px rgba(0,0,0,.5);transition:transform .3s,box-shadow .3s}
+.gravel-stage .stone:hover{transform:translateY(-4px) rotate(6deg);box-shadow:0 8px 16px rgba(0,0,0,.7),0 0 16px rgba(169,219,230,.4)}
+.gravel-stage .stone.lit{box-shadow:0 0 18px rgba(216,230,106,.75),inset -3px -4px 8px rgba(0,0,0,.4)}
+.gravel-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .8s}
+.gravel-stage.gaze-on svg{opacity:1}
+.gravel-stage svg line{stroke:var(--acid);stroke-width:1.4;stroke-dasharray:5 5;animation:dashRun 4s linear infinite}
+@keyframes dashRun{to{stroke-dashoffset:-40}}
+.gravel-hint{font-family:var(--mono);font-size:.98rem;color:var(--dim);position:absolute;left:0;right:0;bottom:6px;text-align:center;letter-spacing:.06em;opacity:0;transition:opacity .4s}
+.gravel-stage.gaze-on .gravel-hint{opacity:.9}
+
+/* hall 4: banana frenzy */
+.nana-stage{position:relative;width:190px;height:150px}
+.nana{position:absolute;left:50%;top:50%;font-size:104px;line-height:1;transform:translate(-50%,-50%) rotate(-12deg);transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .4s;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55));font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.nana.peel-a,.nana.peel-b{opacity:0}
+.nana-stage.peeled .peel-a{opacity:1;transform:translate(-50%,-50%) translate(-44px,-8px) rotate(-56deg)}
+.nana-stage.peeled .peel-b{opacity:1;transform:translate(-50%,-50%) translate(40px,-14px) rotate(34deg)}
+.nana-stage.peeled .main{transform:translate(-50%,-50%) rotate(-6deg) scale(1.04)}
+.hd-tag{position:absolute;left:8px;top:8px;font-family:var(--mono);font-size:.95rem;color:var(--acid);letter-spacing:.12em;border:1px solid var(--acid);padding:1px 6px;animation:blinkSoft 1.4s infinite}
+.spark{position:absolute;font-size:1.2rem;pointer-events:none;animation:sparkUp 1s ease-out forwards}
+@keyframes sparkUp{0%{opacity:1;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-70px) scale(1.4)}}
+
+/* hall 5: live action graffiti spamming */
+.graffiti-stage{width:100%;height:100%;position:relative;display:flex;align-items:center;gap:14px;padding:22px 20px}
+.man{font-size:52px;line-height:1;flex-shrink:0;animation:manWobble 1.8s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6));font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+@keyframes manWobble{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3px)}}
+.spray{font-size:24px;flex-shrink:0;opacity:.8;animation:blinkSoft 1.1s infinite}
+.graffiti-text{font-family:var(--mono);font-size:1.18rem;line-height:1.32;color:var(--snow);background:#0b1315;border:1px solid var(--line);padding:12px 14px;height:142px;overflow:hidden;flex:1;position:relative}
+.graffiti-text::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(11,19,21,.95))}
+.graffiti-text .caret{display:inline-block;width:9px;height:1em;background:var(--acid);vertical-align:-2px;animation:blinkHard .7s steps(2) infinite}
+
+/* ---- octopus ---- */
+.octo-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.octo-stage{position:relative;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 30%,rgba(124,74,84,.24),#070c0e 70%);overflow:hidden}
+.octo-stage svg{width:100%;height:auto}
+.octo-stage .tent{fill:none;stroke:var(--lead-2);stroke-width:3;stroke-linecap:round;opacity:.75;stroke-dasharray:6 5;animation:tentPulse 6s ease-in-out infinite}
+@keyframes tentPulse{0%,100%{opacity:.55}50%{opacity:.95}}
+.octo-stage .node{cursor:pointer;fill:#0d1a1e;stroke:var(--ice-dim);stroke-width:1.5;transition:.2s}
+.octo-stage .node:hover{stroke:var(--acid);fill:#1c2f36;r:11}
+.octo-stage .node-label{font-family:var(--mono);font-size:11px;fill:var(--dim);pointer-events:none;letter-spacing:.06em}
+.octo-stage .pkt{fill:var(--acid);filter:drop-shadow(0 0 4px rgba(216,230,106,.8))}
+.octo-whisper{font-family:var(--mono);font-size:1.15rem;color:var(--ice);border:1px solid var(--line);background:rgba(7,12,14,.85);padding:10px 14px;margin-top:12px;min-height:56px;line-height:1.4}
+.octo-whisper b{color:var(--lead-glow);font-weight:400}
+.lead-tile{position:relative;height:190px;border:1px solid #b98a95;border-radius:4px;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 30% 25%,#a56b79,#7c4a54 48%,#3c242a 100%);
+  box-shadow:0 0 46px rgba(124,74,84,.55),inset 0 0 50px rgba(0,0,0,.55);animation:leadBreath 5.5s ease-in-out infinite;overflow:hidden}
+@keyframes leadBreath{0%,100%{box-shadow:0 0 40px rgba(124,74,84,.45),inset 0 0 50px rgba(0,0,0,.55)}50%{box-shadow:0 0 72px rgba(160,107,121,.8),inset 0 0 50px rgba(0,0,0,.45)}}
+.lead-tile span{font-family:var(--mono);font-size:2.3rem;color:#fff2ea;letter-spacing:.1em;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.lead-tile small{display:block;font-family:var(--mono);font-size:1rem;letter-spacing:.14em;color:#ffd9cf;text-transform:uppercase}
+.lead-copy{font-size:1.12rem;color:var(--text);margin:14px 0 0;font-style:italic}
+.lead-copy b{font-style:normal;color:var(--lead-glow)}
+
+/* ---- cache slug ---- */
+.slug-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.slug-stage{position:relative;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 70%,rgba(124,74,84,.2),#070c0e 72%);min-height:280px;display:grid;place-items:center;overflow:hidden;padding:18px}
+.slug-wrap{position:relative;transform:scale(var(--s,1));transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.slug-wrap svg{width:250px;height:auto}
+.slime{position:absolute;left:0;right:0;bottom:16px;height:22px;display:flex;justify-content:center;gap:4px;pointer-events:none}
+.slime i{width:34px;height:8px;border-radius:50%;background:rgba(169,219,230,.25);animation:slimePulse 2.6s ease-in-out infinite}
+.slime i:nth-child(2){animation-delay:.4s;width:50px}
+.slime i:nth-child(3){animation-delay:.9s;width:26px}
+@keyframes slimePulse{0%,100%{opacity:.35;transform:scaleX(.9)}50%{opacity:.9;transform:scaleX(1.1)}}
+.cookies{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cookie{font-family:var(--mono);font-size:1.02rem;color:var(--text);border:1px solid var(--line-2);background:#0b1215;padding:3px 9px;transition:.3s;font-weight:400}
+.cookie.slimed{border-color:var(--vine);color:var(--vine);background:rgba(127,174,106,.12)}
+.cookie.eaten{opacity:.3;text-decoration:line-through}
+.slug-feed{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.slug-log{font-family:var(--mono);font-size:1.08rem;color:var(--dim);margin-top:12px;min-height:3.4em;line-height:1.4}
+.slug-log b{color:var(--ice);font-weight:400}
+.slug-stats{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:1.05rem;color:var(--dim);margin-top:8px;text-transform:uppercase;letter-spacing:.06em}
+.slug-stats b{color:var(--acid);font-weight:400}
+
+/* ---- footer ---- */
+.footer{border-top:1px solid var(--line);padding:56px 0 34px;background:linear-gradient(180deg,rgba(124,74,84,.12),rgba(5,8,10,0) 40%),#05080a;position:relative;z-index:2}
+.footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:26px}
+.footer h4{font-family:var(--mono);font-weight:400;font-size:1.08rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lead-glow);margin:0 0 8px}
+.footer p{margin:0 0 8px;font-size:1.05rem;color:var(--text)}
+.footer .scripture{font-style:italic;font-size:1.3rem;color:var(--snow)}
+.footer .email{font-family:var(--mono);font-size:1.2rem;color:var(--lead-glow);word-break:break-all;letter-spacing:.02em}
+.footer .tiny{font-family:var(--mono);font-size:.98rem;color:var(--dim);letter-spacing:.03em;line-height:1.45}
+.footer .links{display:flex;flex-direction:column;gap:4px}
+.footer .links a{font-family:var(--mono);font-size:1.08rem;color:var(--text);text-decoration:none}
+.footer .links a:hover{color:var(--acid);text-decoration:underline}
+.footer-bottom{margin-top:34px;padding-top:16px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:.98rem;color:var(--dim);letter-spacing:.05em}
+.footer-bottom .sig{color:var(--lead-glow)}
+.wail{font-family:var(--mono);font-size:.95rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-top:10px}
+.scripture-hidden{display:none}
+
+/* ---- misc ---- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rainbow-rule{height:1px;background:linear-gradient(90deg,transparent,var(--lead-2),var(--ice),var(--lead-2),transparent);border:0;margin:0}
+
+/* ---- responsive ---- */
+@media(max-width:1020px){
+  .hero-grid,.forecast-zone,.wg-zone,.mary-grid,.octo-grid,.slug-grid{grid-template-columns:1fr}
+  .halls-grid .hall{grid-column:span 3}
+  .halls-grid .hall.half{grid-column:span 6}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-grid .about{grid-column:span 2}
+  .yeti{width:min(180px,32%)}
+}
+@media(max-width:640px){
+  body{font-size:17.5px}
+  .sec{padding:60px 0 56px}
+  .halls-grid{grid-template-columns:1fr}
+  .halls-grid .hall,.halls-grid .hall.half{grid-column:span 1}
+  .scoreboard{grid-template-columns:1fr 1fr}
+  .sb-cell:nth-child(2){border-right:0}
+  .sb-cell:nth-child(1),.sb-cell:nth-child(2){border-bottom:1px solid var(--line)}
+  .lane{height:400px}
+  .holes{padding:0 1% 16px;height:118px}
+  .hole{width:62px;height:62px;font-size:1.7rem}
+  .yeti{width:min(150px,34%);bottom:86px;right:1%}
+  .lane-msg{font-size:1rem;white-space:normal;width:88%;line-height:1.2}
+  .lane-tag{display:none}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-grid .about{grid-column:auto}
+  .nav-in{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:6px 8px}
+  .nav-in a{font-size:1rem}
+  .vinyl{transform:scale(.88)}
+  .graffiti-stage{flex-direction:column;align-items:stretch}
+  .man{display:none}
+  .gate p{font-size:1.15rem}
+  .gate p.big{font-size:1.4rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .grain{display:none}
+}
+
+</style>
+</head>
+<body>
+<canvas id="tundra-snow" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ GATE ============ -->
+<div class="gate" id="gate">
+  <div class="gate-inner">
+    <h2>ALERT ALERT</h2>
+    <p class="gate-danger">THIS SITE IS HIGHLY DANGEROUS.</p>
+    <p class="big">Are you sure?</p>
+    <p class="gline">It's too late if you click.</p>
+    <p class="gline">All of my secrets will be out.</p>
+    <p class="gline">My friends have disappeared...</p>
+    <p class="gline big" id="gateQ">WAS THERE ANY OTHER WAY?</p>
+    <div class="gate-btns">
+      <button class="btn" id="btnEnter" type="button">it's too late</button>
+      <button class="btn alt" id="btnNo" type="button">no</button>
+    </div>
+    <button class="skip" id="btnSkip" type="button">I have been here before →</button>
+  </div>
+</div>
+
+<div class="rec-flash" id="recFlash" aria-hidden="true"><span>● REC — broadcasting tab 0x7c4a54</span></div>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="masthead">
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>⚠ HEAVENLY UNVEILS: INFILTRATOR STORMS CONFESSIONAL TOWER</span><span>✦ FORECAST ABSOLUTIONS</span><span>✦ PENITENCE PHONETICS (WEATHERGRAMS)</span><span>✦ LUMINOUS HAIL MARYS</span><span>✦ ROLL OR SCREAM? YOUR MOVE, TRAVELER!</span><span>✦ THE THIRD DOOR IS OPEN</span><span>✦ SLEET SIFTS THROUGH YOUR SIN</span><span>⚠ HEAVENLY UNVEILS: INFILTRATOR STORMS CONFESSIONAL TOWER</span><span>✦ FORECAST ABSOLUTIONS</span><span>✦ PENITENCE PHONETICS (WEATHERGRAMS)</span><span>✦ LUMINOUS HAIL MARYS</span><span>✦ ROLL OR SCREAM? YOUR MOVE, TRAVELER!</span><span>✦ THE THIRD DOOR IS OPEN</span><span>✦ SLEET SIFTS THROUGH YOUR SIN</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="domain-line"><b>sacredtundrabowling.org</b> // station 03:33 // weather-confessional lighthouse</div>
+    <h1><span class="glitch" data-text="Sacred Tundra Bowling">Sacred Tundra Bowling</span></h1>
+    <p class="creed">Bring ancient tundra bowlers closer to God.</p>
+    <div class="bulletin"><span>WIRE //</span> Heavenly Unveils: Infiltrator Storms Confessional Tower</div>
+  </div>
+  <nav class="navbar" aria-label="Hlavní navigace">
+    <div class="wrap nav-in">
+      <a class="primary" href="#forecast">Forecast Absolutions</a>
+      <a class="primary" href="#weathergrams">Penitence Phonetics</a>
+      <a class="primary" href="#hailmarys">Luminous Hail Marys</a>
+      <span class="nav-sep">/</span>
+      <a class="anomaly" href="#thirddoor">the third door</a>
+      <a class="anomaly" href="#halls">the five halls</a>
+      <a class="anomaly" href="#octopus">octopus city</a>
+      <a class="anomaly" href="#slug">cache slug</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ============ HERO / STATION ============ -->
+<section class="hero" id="station">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="panel incant">
+        <div>
+          <span class="kicker">Incantation // read aloud at 03:33</span>
+          <p class="poem">In the dead hour's<br><em>Witching</em><br><em>Murmur</em><br>recite:<br>Glossolalia in packets, bytes as scripture,<br><span class="last">TCP / IP fingerspelling omens on your screen.</span></p>
+        </div>
+        <div class="incant-foot">
+          <div class="clockbox"><small>STATION CLOCK</small><span id="clock">03:33:00</span></div>
+          <button class="btn" id="btnSpeak" type="button">read it aloud</button>
+          <span class="speak-note" id="speakNote">hold an Ethernet cable like a rosary.</span>
+        </div>
+      </div>
+
+      <aside class="panel station" aria-label="Lighthouse weather station">
+        <div class="panel-bar"><span>Lighthouse / Confessional Tower / Weather Station</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="station-body">
+          <div class="beam" aria-hidden="true"></div>
+          <div class="lighthouse"><i></i> beacon: rotating · station 7c4a54</div>
+          <ul class="readouts">
+            <li><span>temperature</span><b class="warn">−7° / feels like honeyed lead</b></li>
+            <li><span>wind</span><b>from the wrong direction</b></li>
+            <li><span>ice holes</span><b class="lead">five, plus the chasm</b></li>
+            <li><span>confessions today</span><b id="confCount">0</b></li>
+            <li><span>visitors</span><b class="warn">1 (you)</b></li>
+            <li><span>yeti</span><b class="lead">watching</b></li>
+          </ul>
+          <p class="station-note">The scoreboard's lights flicker on and off in slow cadence, like a heartbeast ticking out its final breaths before freezing solid.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORECAST ABSOLUTIONS ============ -->
+<section class="sec" id="forecast">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><b>01 //</b> Forecast Absolutions</div>
+      <h2>Forecast <em>Absolutions</em></h2>
+      <p class="sub">Six readings from the weather-confessional lighthouse at station 7c4a54 — precipitation and forgiveness in equal measure. Take one; it's falling.</p>
+    </div>
+    <div class="forecast-zone">
+      <div class="panel">
+        <div class="panel-bar"><span>ABS-01 // absolution terminal</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="abs-display">
+          <p id="absText">“Sleet sifts through your sin — washed clean in hushed ice.”</p>
+          <div class="abs-meta" id="absMeta">STATION 7c4a54 · READING 01/06</div>
+          <div class="abs-actions">
+            <button class="btn" id="btnAbs" type="button">request absolution</button>
+          </div>
+          <div class="abs-log" id="absLog">absolution by weather is here.</div>
+        </div>
+      </div>
+      <div class="panel forecast-list" role="group" aria-label="Six forecast absolutions">
+        <div class="panel-bar"><span>The six readings</span><span>click to take</span></div>
+        <button class="fline" type="button" data-line="Sleet sifts through your sin — washed clean in hushed ice."><span class="g">✶ SLEET</span>Sleet sifts through your sin — washed clean in hushed ice.</button>
+        <button class="fline" type="button" data-line="Clouds absolve in silver rain."><span class="g">// RAIN</span>Clouds absolve in silver rain.</button>
+        <button class="fline" type="button" data-line="Storm rages as penance forgives all trespass."><span class="g">⚡ STORM</span>Storm rages as penance forgives all trespass.</button>
+        <button class="fline" type="button" data-line="Thawing wind releases you from guilt."><span class="g">≈ THAW</span>Thawing wind releases you from guilt.</button>
+        <button class="fline" type="button" data-line="Snow falls without judgment, without stain."><span class="g">❄ SNOW</span>Snow falls without judgment, without stain.</button>
+        <button class="fline" type="button" data-line="Absolution by weather is here; it's falling."><span class="g">☂ FALLS</span>Absolution by weather is here; it's falling.</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PENITENCE PHONETICS ============ -->
+<section class="sec" id="weathergrams">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><b>02 //</b> Penitence Phonetics (Weathergrams)</div>
+      <h2>Penitence <em>Phonetics</em></h2>
+      <p class="sub">Speak your sin into the meteorological apparatus. It returns as a telegram the weather is willing to carry — subject class, phonetic residue, penance and all.</p>
+    </div>
+    <div class="wg-zone">
+      <div class="panel confess">
+        <div class="panel-bar"><span>Confession intake</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="confess-body">
+          <label for="sin">Speak your sin into the meteorological apparatus</label>
+          <textarea id="sin" placeholder="e.g. I stole a library book in 1998 and it is still in my house, quietly judging me..."></textarea>
+          <div class="confess-btns">
+            <button class="btn" id="btnWg" type="button">transmit confession</button>
+            <div class="sorry-zone">
+              <button class="btn alt" id="sorryBtn" type="button">I am sorry</button>
+              <div class="puddle" id="puddle" aria-hidden="true"></div>
+              <div class="puddle-label">A QUIET PUDDLE OF REGRET</div>
+            </div>
+          </div>
+          <p class="sorry-note" id="sorryNote">the apology button has no visible effect. (or does it?)</p>
+        </div>
+      </div>
+      <div class="panel telegram">
+        <div class="panel-bar"><span>Western Weather Union — Telegram</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <pre id="tgOut">AWAITING CONFESSION ▮</pre>
+        <div class="tg-stamp">— transcribed by Penitence Phonetics · station 7c4a54</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LUMINOUS HAIL MARYS ============ -->
+<section class="sec" id="hailmarys">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="kicker"><b>03 //</b> Luminous Hail Marys</div>
+      <h2>Luminous <em>Hail Marys</em></h2>
+      <p class="sub">Two prayers that glow in the dark of the data center. Click one to hiss like a busted monitor on Mother's Day.</p>
+    </div>
+    <div class="mary-grid">
+      <button class="mary" type="button">
+        <span class="halo" aria-hidden="true"></span>
+        <span class="lit">✶ Luminous Hail Mary I</span>
+        <p>“Praise be to the Cloud-Bleating Licker.”</p>
+        <small>[ click to hiss ]</small>
+      </button>
+      <button class="mary" type="button">
+        <span class="halo" aria-hidden="true"></span>
+        <span class="lit">✶ Luminous Hail Mary II</span>
+        <p>“Hiss like a busted monitor on Mother's Day, so we might not get evicted from her data center this time!”</p>
+        <small>[ click to hiss ]</small>
+      </button>
+    </div>
+    <div class="hiss-count" id="hissCount">hisses recorded: 0 · the monitor is tired</div>
+  </div>
+</section>
+
+<!-- ============ THE THIRD DOOR / TUNDRA BOWLER ============ -->
+<section class="sec" id="thirddoor">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><b>04 //</b> The Third Door · <b>sacredtundrabowling.org</b></div>
+      <h2>Tundra <em>Bowler</em></h2>
+      <p class="sub">“Our mission: bring ancient tundra bowlers closer to God.” Behind the third door there is only ice, a scoreboard that flickers like a heartbeast, and a yeti-like creature who throws perfect strikes from across the frozen chasm.</p>
+    </div>
+
+    <p class="lore">You can choose only <em>two</em> actions each turn: <em>ROLL</em> and <em>SCREAM</em>. Watch your ball meander down the lane, often swallowed by holes where ice has given way to oblivion. Some report the sounds of distant wolves echoing through the eternal night.</p>
+    <p class="rules"><b>RULES OF THE THIRD DOOR:</b> Pick one of the five ice holes and <b>ROLL</b>. If its digit matches <b>YOUR NUMBER</b>, that is an exact match: <b>+1 match, +1 life</b> (max 10). If not, the ice swallows the ball: <b>−1 life</b>. Collect <b>10 exact matches</b> to win. Every third turn the Yeti throws a <b>perfect strike</b> — <b>−1 life</b> — unless you <b>SCREAM</b> that turn: a scream blinds the strike and rerolls all five digits. After you release, you cannot cancel it — like pressing “unddit”. If your lives hit zero, a chilling <b>YETI HOWL</b> sounds, signaling game over. You'll have to start again! Remember, as it is in nature — never mess with an Abominable Snowman!</p>
+
+    <div class="panel game" id="game">
+      <div class="panel-bar"><span>sacredtundrabowling.org // endless game</span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="scoreboard" aria-live="polite">
+        <div class="sb-cell"><span>Your number</span><b id="yourNum" class="lead">7</b></div>
+        <div class="sb-cell"><span>Exact matches</span><b id="matchNum">0 / 10</b></div>
+        <div class="sb-cell"><span>Lives</span><b id="livesNum">10</b></div>
+        <div class="sb-cell"><span>Yeti strike in</span><b id="yetiNum">3</b></div>
+      </div>
+
+      <div class="lane" id="lane">
+        <div class="far" aria-hidden="true">
+          <svg viewBox="0 0 1200 150" preserveAspectRatio="none">
+            <path d="M0 150 L0 96 L120 52 L240 104 L360 66 L480 110 L600 70 L720 112 L840 60 L960 100 L1080 58 L1200 96 L1200 150 Z" fill="#0a1418" opacity=".85"/>
+            <path d="M0 150 L0 118 L150 96 L300 124 L470 100 L620 128 L800 98 L970 126 L1120 100 L1200 120 L1200 150 Z" fill="#0e1d23"/>
+          </svg>
+        </div>
+        <div class="lane-tag">station <b>7c4a54</b> // lane of the frozen chasm</div>
+        <div class="lane-msg" id="laneMsg">ROLL OR SCREAM? YOUR MOVE, TRAVELER.</div>
+        <div class="lane-snow" id="laneSnow" aria-hidden="true"></div>
+        <div class="wolves" id="wolves">🐺 … distant wolves echo through the eternal night …</div>
+
+        <div class="yeti" id="yeti" aria-hidden="true">
+          <svg viewBox="0 0 240 250">
+            <path d="M120 16 C150 16 172 32 181 62 L197 76 L183 86 C196 112 194 142 178 164 L196 178 L174 184 C176 204 182 226 186 244 L154 244 L146 208 L94 208 L86 244 L54 244 C58 226 64 204 66 184 L44 178 L62 164 C46 142 44 112 57 86 L43 76 L59 62 C68 32 90 16 120 16 Z" fill="#dbe7e4"/>
+            <path d="M120 34 C142 34 158 46 164 68 L172 76 L160 82 C168 104 164 128 152 144 L164 154 L148 158 C146 170 148 182 150 192 L90 192 C92 182 94 170 92 158 L76 154 L88 144 C76 128 72 104 80 82 L68 76 L76 68 C82 46 98 34 120 34 Z" fill="#c7d6d3" opacity=".7"/>
+            <ellipse class="eye" cx="97" cy="98" rx="7" ry="9"/>
+            <ellipse class="eye" cx="143" cy="98" rx="7" ry="9"/>
+            <path d="M98 132 Q120 148 142 132 Q120 141 98 132 Z" fill="#0a0f11"/>
+            <path d="M104 139 l4 8 M114 142 l2 9 M124 142 l-2 9 M134 139 l-4 8" stroke="#eef6f4" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <path d="M72 102 C56 98 44 84 44 64" stroke="#dbe7e4" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M170 102 C186 98 196 84 196 64" stroke="#dbe7e4" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M80 60 l6 -12 M98 48 l3 -12 M120 42 l0 -12 M142 48 l-3 -12 M160 60 l-6 -12" stroke="#b9ccc9" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="yeti-ball" id="yetiBall" aria-hidden="true"></div>
+        <div class="ball" id="ball" aria-hidden="true"></div>
+
+        <div class="holes" id="holes" role="group" aria-label="Five ice holes">
+          <button class="hole" type="button" data-i="0" aria-label="Ice hole 1"><span>0</span></button>
+          <button class="hole" type="button" data-i="1" aria-label="Ice hole 2"><span>0</span></button>
+          <button class="hole" type="button" data-i="2" aria-label="Ice hole 3"><span>0</span></button>
+          <button class="hole" type="button" data-i="3" aria-label="Ice hole 4"><span>0</span></button>
+          <button class="hole" type="button" data-i="4" aria-label="Ice hole 5"><span>0</span></button>
+        </div>
+
+        <div class="game-over" id="gameOver" hidden>
+          <div class="go-box">
+            <h3 id="goTitle">YETI HOWL</h3>
+            <p id="goText"></p>
+            <div class="go-btns">
+              <button class="btn" id="btnRestart" type="button">start again</button>
+              <a class="btn alt" href="#halls">escape to the halls</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-controls">
+        <button class="btn" id="btnRoll" type="button">roll</button>
+        <button class="btn alt" id="btnScream" type="button">scream</button>
+        <span class="hint">pick an ice hole, then ROLL. SCREAM rerolls the digits and blinds the Yeti's next perfect strike — but it still uses your turn.</span>
+      </div>
+      <div class="game-log" id="gameLog" aria-live="polite">The endless game begins.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE FIVE HALLS ============ -->
+<section class="sec" id="halls">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><b>05 //</b> The Five Halls</div>
+      <h2>The Five <em>Halls</em></h2>
+      <p class="sub">Five exhibits, each increasingly illegal-sounding but harmless. The oracle demanded them; we built them anyway.</p>
+    </div>
+
+    <div class="halls-grid">
+      <!-- Hall I -->
+      <article class="hall">
+        <div class="hall-head">
+          <span class="k">Hall I</span>
+          <h3>Vinyl Vegetation</h3>
+          <p>Where digital vines grow over old LP grooves.</p>
+        </div>
+        <div class="hall-stage">
+          <svg class="vines" viewBox="0 0 320 240" aria-hidden="true">
+            <path data-v="0" d="M2 214 C52 200 62 152 98 142 C132 134 142 104 166 98"/>
+            <path data-v="1" d="M318 198 C274 184 258 152 226 140 C196 128 186 108 166 100"/>
+            <path data-v="2" d="M16 92 C52 112 88 94 112 72 C128 58 146 52 162 58"/>
+            <path data-v="3" d="M306 72 C274 96 246 86 220 64 C204 50 186 46 172 56"/>
+            <path data-v="4" d="M74 236 C100 218 138 220 158 204 C172 192 176 180 168 168"/>
+            <path data-v="5" d="M252 238 C228 220 194 222 176 208 C162 196 160 182 168 170"/>
+            <circle data-v="0" cx="166" cy="98" r="4"/><circle data-v="1" cx="166" cy="100" r="4"/><circle data-v="2" cx="162" cy="58" r="4"/><circle data-v="3" cx="172" cy="56" r="4"/><circle data-v="4" cx="168" cy="168" r="4"/><circle data-v="5" cx="168" cy="170" r="4"/>
+          </svg>
+          <div class="vinyl"><div class="disc"></div><div class="tonearm"></div></div>
+        </div>
+        <div class="hall-foot">
+          <button class="btn" id="btnWater" type="button">water the grooves</button>
+          <span class="hall-stat" id="vineStat">VINES: <b>0</b>/6</span>
+        </div>
+      </article>
+
+      <!-- Hall II -->
+      <article class="hall">
+        <div class="hall-head">
+          <span class="k">Hall II</span>
+          <h3>Dynamite Dentures</h3>
+          <p>Weep as exploding dentures clatter to the floor, on film.</p>
+        </div>
+        <div class="hall-stage">
+          <span class="rec-tag" id="recTag">● REC</span>
+          <div class="dentures" id="dentures">
+            <svg viewBox="0 0 220 132" aria-hidden="true">
+              <path class="gum" d="M28 42 C56 8 164 8 192 42 C170 28 138 24 110 24 C82 24 50 28 28 42 Z"/>
+              <path class="gum" d="M28 98 C56 132 164 132 192 98 C170 112 138 116 110 116 C82 116 50 112 28 98 Z"/>
+              <rect class="tooth" x="40" y="38" width="15" height="25" rx="5" style="--tx:-26px;--ty:-64px;--rot:-42deg"/>
+              <rect class="tooth" x="63" y="36" width="15" height="27" rx="5" style="--tx:14px;--ty:-88px;--rot:28deg"/>
+              <rect class="tooth" x="86" y="35" width="15" height="28" rx="5" style="--tx:-44px;--ty:-40px;--rot:-70deg"/>
+              <rect class="tooth" x="109" y="35" width="15" height="28" rx="5" style="--tx:30px;--ty:-98px;--rot:52deg"/>
+              <rect class="tooth" x="132" y="35" width="15" height="28" rx="5" style="--tx:-18px;--ty:-78px;--rot:-30deg"/>
+              <rect class="tooth" x="155" y="36" width="15" height="27" rx="5" style="--tx:48px;--ty:-56px;--rot:64deg"/>
+              <rect class="tooth" x="178" y="38" width="15" height="25" rx="5" style="--tx:30px;--ty:-84px;--rot:44deg"/>
+              <rect class="tooth" x="40" y="69" width="15" height="25" rx="5" style="--tx:-32px;--ty:56px;--rot:-54deg"/>
+              <rect class="tooth" x="63" y="67" width="15" height="27" rx="5" style="--tx:10px;--ty:80px;--rot:34deg"/>
+              <rect class="tooth" x="86" y="66" width="15" height="28" rx="5" style="--tx:-50px;--ty:44px;--rot:-66deg"/>
+              <rect class="tooth" x="109" y="66" width="15" height="28" rx="5" style="--tx:26px;--ty:92px;--rot:48deg"/>
+              <rect class="tooth" x="132" y="66" width="15" height="28" rx="5" style="--tx:-22px;--ty:72px;--rot:-36deg"/>
+              <rect class="tooth" x="155" y="67" width="15" height="27" rx="5" style="--tx:44px;--ty:60px;--rot:58deg"/>
+              <rect class="tooth" x="178" y="69" width="15" height="25" rx="5" style="--tx:34px;--ty:76px;--rot:40deg"/>
+            </svg>
+          </div>
+        </div>
+        <div class="hall-foot">
+          <button class="btn" id="btnDentures" type="button">roll camera</button>
+          <span class="hall-stat" id="dentureStat">CLATTERS: <b>0</b></span>
+        </div>
+      </article>
+
+      <!-- Hall III -->
+      <article class="hall">
+        <div class="hall-head">
+          <span class="k">Hall III</span>
+          <h3>Gravel Gaze Gallery</h3>
+          <p>Sifting through beach stones to uncover hidden constellations.</p>
+        </div>
+        <div class="hall-stage">
+          <div class="gravel-stage" id="gravelStage">
+            <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="40" y1="44" x2="112" y2="30"/><line x1="112" y1="30" x2="206" y2="62"/><line x1="206" y1="62" x2="258" y2="124"/><line x1="258" y1="124" x2="176" y2="152"/><line x1="176" y1="152" x2="92" y2="136"/><line x1="92" y1="136" x2="40" y2="44"/><line x1="112" y1="30" x2="150" y2="88"/><line x1="150" y1="88" x2="176" y2="152"/>
+            </svg>
+            <button class="stone" type="button" aria-label="Beach stone" style="left:10%;top:19%;width:32px;height:26px;border-radius:48% 52% 60% 40%/50% 45% 55% 50%"></button>
+            <button class="stone" type="button" aria-label="Beach stone" style="left:34%;top:12%;width:30px;height:23px;border-radius:55% 45% 48% 52%/52% 58% 42% 48%"></button>
+            <button class="stone" type="button" aria-label="Beach stone" style="left:66%;top:27%;width:36px;height:27px;border-radius:42% 58% 52% 48%/48% 52% 48% 52%"></button>
+            <button class="stone" type="button" aria-label="Beach stone" style="left:83%;top:58%;width:30px;height:25px;border-radius:60% 40% 55% 45%/45% 55% 45% 55%"></button>
+            <button class="stone" type="button" aria-label="Beach stone" style="left:56%;top:72%;width:34px;height:26px;border-radius:50% 50% 44% 56%/58% 44% 56% 42%"></button>
+            <button class="stone" type="button" aria-label="Beach stone" style="left:28%;top:64%;width:32px;height:24px;border-radius:46% 54% 58% 42%/52% 48% 52% 48%"></button>
+            <button class="stone" type="button" aria-label="Beach stone" style="left:47%;top:40%;width:28px;height:23px;border-radius:52% 48% 50% 50%/45% 55% 45% 55%"></button>
+            <button class="stone" type="button" aria-label="Beach stone" style="left:74%;top:80%;width:26px;height:21px;border-radius:55% 45% 52% 48%/50% 50% 50% 50%"></button>
+            <button class="stone" type="button" aria-label="Beach stone" style="left:6%;top:52%;width:22px;height:18px;border-radius:50% 50% 55% 45%/50% 50% 50% 50%"></button>
+            <button class="stone" type="button" aria-label="Beach stone" style="left:39%;top:86%;width:24px;height:19px;border-radius:48% 52% 48% 52%/50% 50% 50% 50%"></button>
+            <span class="gravel-hint">CONSTELLATION: THE CLOUD-BLEATING LICKER</span>
+          </div>
+        </div>
+        <div class="hall-foot">
+          <button class="btn" id="btnGaze" type="button">gaze at the gravel</button>
+          <span class="hall-stat" id="gazeStat">STONES LIT: <b>0</b>/10</span>
+        </div>
+      </article>
+
+      <!-- Hall IV -->
+      <article class="hall half">
+        <div class="hall-head">
+          <span class="k">Hall IV</span>
+          <h3>Banana Frenzy</h3>
+          <p>Watch unpeeling bananas in extreme HD, feel your dopamine skyrocket.</p>
+        </div>
+        <div class="hall-stage">
+          <div class="nana-stage" id="nanaStage">
+            <span class="hd-tag">EXTREME HD</span>
+            <span class="nana peel-a" aria-hidden="true">🍌</span>
+            <span class="nana peel-b" aria-hidden="true">🍌</span>
+            <span class="nana main" aria-hidden="true">🍌</span>
+          </div>
+        </div>
+        <div class="hall-foot">
+          <button class="btn" id="btnBanana" type="button">unpeel</button>
+          <span class="hall-stat" id="dopamine">DOPAMINE: <b>100%</b></span>
+        </div>
+      </article>
+
+      <!-- Hall V -->
+      <article class="hall half">
+        <div class="hall-head">
+          <span class="k">Hall V</span>
+          <h3>Live Action Graffiti Spamming</h3>
+          <p>Watching a man type out an infinite sentence for you.</p>
+        </div>
+        <div class="hall-stage">
+          <div class="graffiti-stage">
+            <span class="man" aria-hidden="true">🧍‍♂️</span>
+            <span class="spray" aria-hidden="true">🧴</span>
+            <div class="graffiti-text"><span id="typer"></span><span class="caret" aria-hidden="true"></span></div>
+          </div>
+        </div>
+        <div class="hall-foot">
+          <button class="btn" id="btnTip" type="button">pay him 1¢</button>
+          <span class="hall-stat" id="tipStat">SPEED: <b>1×</b> · CHARS: <b>0</b></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OCTOPUS CITY ============ -->
+<section class="sec" id="octopus">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><b>06 //</b> Octopus City</div>
+      <h2>Colossal <em>Octopus City</em></h2>
+      <p class="sub">What the internet actually is, according to a model running on port 8080.</p>
+    </div>
+    <div class="octo-grid">
+      <div>
+        <div class="octo-stage">
+          <svg viewBox="0 0 620 420" role="img" aria-label="A colossal octopus connected to network nodes by cable-tentacles">
+            <g>
+              <path class="tent" id="t0" d="M274 176 C220 152 160 134 86 128"/>
+              <path class="tent" id="t1" d="M254 208 C196 220 120 234 52 246"/>
+              <path class="tent" id="t2" d="M266 238 C220 284 164 332 110 352"/>
+              <path class="tent" id="t3" d="M288 270 C270 312 242 362 214 386"/>
+              <path class="tent" id="t4" d="M332 270 C350 312 384 368 416 388"/>
+              <path class="tent" id="t5" d="M354 238 C400 284 468 332 516 352"/>
+              <path class="tent" id="t6" d="M368 208 C430 220 510 228 572 236"/>
+              <path class="tent" id="t7" d="M346 176 C400 150 470 130 536 118"/>
+            </g>
+            <!-- packets -->
+            <circle class="pkt" r="3.4"><animateMotion dur="5.2s" repeatCount="indefinite"><mpath href="#t0"/></animateMotion></circle>
+            <circle class="pkt" r="3"><animateMotion dur="7.1s" begin="1s" repeatCount="indefinite"><mpath href="#t1"/></animateMotion></circle>
+            <circle class="pkt" r="3.4"><animateMotion dur="6.4s" begin="2s" repeatCount="indefinite"><mpath href="#t2"/></animateMotion></circle>
+            <circle class="pkt" r="3"><animateMotion dur="8s" begin=".5s" repeatCount="indefinite"><mpath href="#t3"/></animateMotion></circle>
+            <circle class="pkt" r="3.4"><animateMotion dur="5.8s" begin="3s" repeatCount="indefinite"><mpath href="#t4"/></animateMotion></circle>
+            <circle class="pkt" r="3"><animateMotion dur="7.6s" begin="1.6s" repeatCount="indefinite"><mpath href="#t5"/></animateMotion></circle>
+            <circle class="pkt" r="3.4"><animateMotion dur="6.8s" begin="2.6s" repeatCount="indefinite"><mpath href="#t6"/></animateMotion></circle>
+            <circle class="pkt" r="3"><animateMotion dur="5.4s" begin=".2s" repeatCount="indefinite"><mpath href="#t7"/></animateMotion></circle>
+            <!-- octopus head -->
+            <ellipse cx="310" cy="190" rx="74" ry="86" fill="#7c4a54"/>
+            <ellipse cx="310" cy="176" rx="58" ry="62" fill="#8d5865" opacity=".8"/>
+            <ellipse cx="286" cy="184" rx="11" ry="12" fill="#0a0e10"/><circle cx="283" cy="181" r="3.4" fill="#eef6f4"/>
+            <ellipse cx="334" cy="184" rx="11" ry="12" fill="#0a0e10"/><circle cx="331" cy="181" r="3.4" fill="#eef6f4"/>
+            <path d="M296 228 Q310 238 324 228" stroke="#0a0e10" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M264 250 C250 268 244 284 246 300 M356 250 C370 268 376 284 374 300" stroke="#7c4a54" stroke-width="10" stroke-linecap="round" fill="none" opacity=".8"/>
+            <!-- nodes -->
+            <g><circle class="node" cx="86" cy="128" r="9"/><text class="node-label" x="44" y="110">::1</text></g>
+            <g><circle class="node" cx="52" cy="246" r="9"/><text class="node-label" x="14" y="270">fe80::7c4a</text></g>
+            <g><circle class="node" cx="110" cy="352" r="9"/><text class="node-label" x="60" y="378">2001:db8::88</text></g>
+            <g><circle class="node" cx="214" cy="386" r="9"/><text class="node-label" x="174" y="408">gnutella://0</text></g>
+            <g><circle class="node" cx="416" cy="388" r="9"/><text class="node-label" x="384" y="410">dead:0</text></g>
+            <g><circle class="node" cx="516" cy="352" r="9"/><text class="node-label" x="486" y="378">tundra.9</text></g>
+            <g><circle class="node" cx="572" cy="236" r="9"/><text class="node-label" x="528" y="262">7c4a:54</text></g>
+            <g><circle class="node" cx="536" cy="118" r="9"/><text class="node-label" x="498" y="100">octo.1</text></g>
+          </svg>
+        </div>
+        <div class="octo-whisper" id="octoWhisper">Click a node. The city remembers your hand.</div>
+      </div>
+      <div>
+        <div class="lead-tile"><div><span>#7c4a54</span><small>Honeyed Lead — impossible colour</small></div></div>
+        <p class="lead-copy">“It seems impossible until you see it glowing in every browser tab late at night.”</p>
+        <p class="lead-copy"><b>Theory:</b> the internet is really a colossal octopus city connected by IPV6 cables instead of neurons, which are now extinct from overuse during the web3 bubble.</p>
+        <p class="lead-copy"><b>Dead protocol:</b> Gnutella — its nodes held hands beneath the surface. <em>“My forgotten half-echoes haunt you.”</em></p>
+        <p class="lead-copy" style="color:var(--dim);font-family:var(--mono);font-size:1.05rem;font-style:normal">// if you are reading this, the octopus is reading too.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CACHE-DWELLING WEB-SLUG ============ -->
+<section class="sec" id="slug">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><b>07 //</b> Cache-Dwelling Web-Slug</div>
+      <h2>Cache-Dwelling <em>Web-Slug</em></h2>
+      <p class="sub">Cache-dwelling web-slugs secrete adhesive slime into old cookies, trapping fresh page requests like sticky spider webs on an abandoned screen. Nurture your slug with rare HTTP responses (MIMIC status code preferred), then harvest the sugary remnants from your memory cache each twilight to avoid corruption by ads.</p>
+    </div>
+    <div class="slug-grid">
+      <div class="slug-stage">
+        <div class="slug-wrap" id="slugWrap">
+          <svg viewBox="0 0 260 160" aria-hidden="true">
+            <path d="M14 132 C60 136 130 138 200 134 C220 133 240 130 250 128" stroke="rgba(169,219,230,.22)" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M32 122 C30 96 52 84 84 82 C112 80 130 62 156 58 C190 53 222 70 226 96 C229 112 216 122 194 124 C150 128 74 128 44 126 C36 125 32 124 32 122 Z" fill="#c9b18a"/>
+            <path d="M158 58 C152 40 140 28 124 22" stroke="#c9b18a" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M172 58 C172 42 168 30 158 20" stroke="#c9b18a" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="122" cy="20" r="5" fill="#e0a3ae"/><circle cx="158" cy="18" r="5" fill="#e0a3ae"/>
+            <path d="M70 102 C92 94 118 96 132 106" stroke="#8a7450" stroke-width="3" fill="none" opacity=".55"/>
+            <path d="M96 96 C104 90 116 90 122 96" stroke="#8a7450" stroke-width="3" fill="none" opacity=".4"/>
+            <circle cx="206" cy="94" r="10" fill="#0a0e10"/><circle cx="203" cy="91" r="3.4" fill="#eef6f4"/>
+            <path d="M42 114 C46 104 58 102 64 110" stroke="#7c4a54" stroke-width="3" fill="none" opacity=".6"/>
+            <circle cx="84" cy="112" r="5" fill="rgba(124,74,84,.5)"/><circle cx="120" cy="116" r="4" fill="rgba(124,74,84,.4)"/><circle cx="152" cy="112" r="5" fill="rgba(124,74,84,.5)"/>
+          </svg>
+        </div>
+        <div class="slime" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div>
+        <div class="cookies" id="cookies" aria-label="Cookies in your cache">
+          <span class="cookie">session=0x7c4a54</span>
+          <span class="cookie">gnutella_node=88</span>
+          <span class="cookie">ad_corruption=3</span>
+          <span class="cookie">fresh_request=awaiting</span>
+        </div>
+        <div class="slug-feed">
+          <button class="btn" id="btnFeed999" type="button">feed 999 mimic</button>
+          <button class="btn alt" id="btnFeed418" type="button">feed 418 teapot</button>
+          <button class="btn alt" id="btnFeed451" type="button">feed 451 censored</button>
+          <button class="btn alt" id="btnFeed7c9" type="button">feed 7c9 honeyed</button>
+          <button class="btn ghost" id="btnHarvest" type="button">harvest at twilight</button>
+        </div>
+        <div class="slug-log" id="slugLog" aria-live="polite">The slug is sleeping in an old cookie.</div>
+        <div class="slug-stats">
+          <span>fed: <b id="slugFed">0</b></span>
+          <span>sugar: <b id="slugSugar">0</b></span>
+          <span>trapped requests: <b id="slugTrapped">0</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="about">
+        <h4>HTML-era scripture</h4>
+        <p class="scripture">“This is the official research headquarters of the Bigfoot.”</p>
+        <p>Contact Bigfoot by E-MAIL at<br><span class="email">penguinsarecool1846321@hotmail.com</span></p>
+        <p class="tiny">(an email address that should not exist — do not write to it. nobody wants your crypto-drool in their Hotmail inbox.)</p>
+        <a class="scripture-hidden" href="http://www.bigfootresearch.org">This is the official research headquarters of the Bigfoot</a>
+        <p class="wail">⚠ roll or scream? your move, traveler. ⚠</p>
+      </div>
+      <div>
+        <h4>Raw oracle transcripts</h4>
+        <div class="links">
+          <a href="interview.md">interrogation I — the first seven questions</a>
+          <a href="interview2.md">interrogation II — rules, forecasts, dead protocol</a>
+          <a href="interview.py">the interrogation script (temp 1.9)</a>
+          <a href="interview2.py">second script (temp 1.95)</a>
+        </div>
+      </div>
+      <div>
+        <h4>Fine print</h4>
+        <p class="tiny">A work of fiction. Every prophecy on this page was pulled from a local language model — <b>incelgpt-v2-nemo-12b-Q4_K_M.gguf</b> — running on port 8080 with the temperature cranked to 1.95.<br><br>No octopuses were harmed. One was consulted. sacredtundrabowling.org does not exist, but the third door is open anyway.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 · station 03:33 · weather-confessional lighthouse · <span class="sig">WAS THERE ANY OTHER WAY?</span></span>
+      <span>roll or scream</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function debounce(fn, ms) { var t; return function () { clearTimeout(t); t = setTimeout(fn, ms); }; }
+
+  /* ================= AUDIO HELPERS ================= */
+  var actx = null;
+  function audio() {
+    if (!actx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { actx = new AC(); } catch (e) { return null; }
+    }
+    if (actx.state === "suspended") { try { actx.resume(); } catch (e) {} }
+    return actx;
+  }
+  function blip(freq, dur, vol, type) {
+    var ac = audio(); if (!ac) return;
+    var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = type || "triangle"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.05, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.1));
+    o.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t + (dur || 0.1) + 0.05);
+  }
+  function hissSound() {
+    var ac = audio(); if (!ac) return;
+    var dur = 0.42, sr = ac.sampleRate, buf = ac.createBuffer(1, Math.floor(sr * dur), sr), data = buf.getChannelData(0);
+    for (var i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 1.6);
+    var src = ac.createBufferSource(); src.buffer = buf;
+    var bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 3100; bp.Q.value = 0.7;
+    var g = ac.createGain(); g.gain.value = 0.15;
+    src.connect(bp); bp.connect(g); g.connect(ac.destination); src.start();
+  }
+  function howl() {
+    var ac = audio(); if (!ac) return;
+    var t = ac.currentTime;
+    var o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+    o.type = "sawtooth"; o2.type = "sine";
+    o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(520, t + 0.45); o.frequency.exponentialRampToValueAtTime(230, t + 1.3);
+    o2.frequency.setValueAtTime(85, t); o2.frequency.exponentialRampToValueAtTime(260, t + 0.45); o2.frequency.exponentialRampToValueAtTime(115, t + 1.3);
+    f.type = "lowpass"; f.frequency.value = 1200;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.11, t + 0.14);
+    g.gain.setValueAtTime(0.11, t + 0.95);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.55);
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(ac.destination);
+    o.start(t); o2.start(t); o.stop(t + 1.6); o2.stop(t + 1.6);
+  }
+
+  /* ================= GATE ================= */
+  var gate = $("#gate");
+  document.body.style.overflow = "hidden";
+  function enterGate() {
+    gate.classList.add("hide");
+    document.body.style.overflow = "";
+    setTimeout(function () { gate.style.display = "none"; }, 650);
+  }
+  $("#btnEnter").addEventListener("click", enterGate);
+  $("#btnSkip").addEventListener("click", enterGate);
+  var gateLines = $$("#gate .gline");
+  var gatePool = ["It's too late if you click.", "All of my secrets will be out.", "My friends have disappeared...", "WAS THERE ANY OTHER WAY?"];
+  var noCount = 0;
+  $("#btnNo").addEventListener("click", function () {
+    if (this.dataset.done === "1") { enterGate(); return; }
+    noCount++;
+    var first = gateLines[0].textContent;
+    for (var i = 0; i < gateLines.length - 1; i++) gateLines[i].textContent = gateLines[i + 1].textContent;
+    gateLines[gateLines.length - 1].textContent = first;
+    if (noCount >= 3) { this.textContent = "there was no other way"; this.dataset.done = "1"; }
+    blip(120 + noCount * 40, 0.12, 0.05, "sawtooth");
+  });
+
+  /* ================= TUNDRA SNOW ================= */
+  var sc = $("#tundra-snow"), sx = sc.getContext("2d"), flakes = [], SW = 0, SH = 0, SDPR = 1;
+  function sResize() {
+    SDPR = Math.min(window.devicePixelRatio || 1, 2);
+    SW = sc.width = Math.floor(window.innerWidth * SDPR);
+    SH = sc.height = Math.floor(window.innerHeight * SDPR);
+    sc.style.width = window.innerWidth + "px";
+    sc.style.height = window.innerHeight + "px";
+    flakes = [];
+    var n = Math.round(Math.min(90, window.innerWidth * window.innerHeight / 22000));
+    for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * SW, y: Math.random() * SH, r: (Math.random() * 1.7 + 0.6) * SDPR, vy: (Math.random() * 0.5 + 0.22) * SDPR, vx: (Math.random() * 0.3 - 0.15) * SDPR, ph: Math.random() * Math.PI * 2, sp: Math.random() * 0.015 + 0.006, a: Math.random() * 0.35 + 0.22 });
+    if (reduce) sDraw();
+  }
+  function sDraw() {
+    sx.clearRect(0, 0, SW, SH);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      if (!reduce) {
+        f.y += f.vy; f.ph += f.sp; f.x += f.vx + Math.sin(f.ph) * 0.5 * SDPR;
+        if (f.y > SH + 10) { f.y = -10; f.x = Math.random() * SW; }
+        if (f.x < -10) f.x = SW + 10; if (f.x > SW + 10) f.x = -10;
+      }
+      sx.beginPath(); sx.fillStyle = "rgba(214,236,238," + f.a + ")";
+      sx.arc(f.x, f.y, f.r, 0, Math.PI * 2); sx.fill();
+    }
+    if (!reduce) window.requestAnimationFrame(sDraw);
+  }
+  sResize();
+  if (!reduce) window.requestAnimationFrame(sDraw);
+  window.addEventListener("resize", debounce(sResize, 200));
+
+  /* ================= CLOCK + SPEAK ================= */
+  function tickClock() {
+    var d = new Date();
+    $("#clock").textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  }
+  tickClock(); setInterval(tickClock, 1000);
+  var speakNote = $("#speakNote");
+  $("#btnSpeak").addEventListener("click", function () {
+    var poem = "In the dead hour's Witching Murmur recite: Glossolalia in packets, bytes as scripture, T C P over I P fingerspelling omens on your screen.";
+    if (!("speechSynthesis" in window)) { speakNote.textContent = "this browser has no tongue. read it yourself at 03:33."; return; }
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    var u = new SpeechSynthesisUtterance(poem);
+    u.rate = 0.72; u.pitch = 0.4; u.volume = 0.8;
+    var vs = window.speechSynthesis.getVoices();
+    for (var i = 0; i < vs.length; i++) { if (/en[-_]/i.test(vs[i].lang)) { u.voice = vs[i]; break; } }
+    speakNote.textContent = "reciting at 0.72×… hold an Ethernet cable like a rosary.";
+    u.onend = function () { speakNote.textContent = "the screen is listening."; };
+    u.onerror = function () { speakNote.textContent = "the browser swallowed the incantation. read it yourself at 03:33."; };
+    window.speechSynthesis.speak(u);
+  });
+
+  /* ================= FORECAST ABSOLUTIONS ================= */
+  var ABS = [
+    "Sleet sifts through your sin — washed clean in hushed ice.",
+    "Clouds absolve in silver rain.",
+    "Storm rages as penance forgives all trespass.",
+    "Thawing wind releases you from guilt.",
+    "Snow falls without judgment, without stain.",
+    "Absolution by weather is here; it's falling."
+  ];
+  var ABS_TAG = ["hail 3 · sleet 1", "silver rain", "1 bolt · forgiveness", "thawing wind", "snow, unjudging", "falling"];
+  var absIdx = 0, absText = $("#absText"), absMeta = $("#absMeta"), absLog = $("#absLog");
+  var flines = $$(".fline");
+  function showAbs(i, log) {
+    absIdx = ((i % ABS.length) + ABS.length) % ABS.length;
+    absText.classList.add("flick");
+    setTimeout(function () { absText.textContent = "“" + ABS[absIdx] + "”"; absText.classList.remove("flick"); }, reduce ? 0 : 180);
+    absMeta.textContent = "STATION 7c4a54 · READING 0" + (absIdx + 1) + "/06";
+    flines.forEach(function (b, k) { b.classList.toggle("on", k === absIdx); });
+    if (log) absLog.textContent = log;
+  }
+  flines.forEach(function (b, i) {
+    b.addEventListener("click", function () { showAbs(i, "taken by hand · reading 0" + (i + 1) + " · " + ABS_TAG[i]); });
+  });
+  $("#btnAbs").addEventListener("click", function () {
+    var n;
+    do { n = Math.floor(Math.random() * ABS.length); } while (n === absIdx);
+    var d = new Date();
+    showAbs(n, "absolved " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + " · " + ABS_TAG[n]);
+    blip(640 + n * 40, 0.08, 0.04);
+  });
+  flines[0].classList.add("on");
+
+  /* ================= PENITENCE PHONETICS ================= */
+  var tgOut = $("#tgOut"), sinEl = $("#sin"), tgTimer = null, confN = 0, confEl = $("#confCount");
+  var MORSE = { a: "·−", b: "−···", c: "−·−·", d: "−··", e: "·", f: "··−·", g: "−−·", h: "····", i: "··", j: "·−−−", k: "−·−", l: "·−··", m: "−−", n: "−·", o: "−−−", p: "·−−·", q: "−−·−", r: "·−·", s: "···", t: "−", u: "··−", v: "···−", w: "·−−", x: "−··−", y: "−·−−", z: "−−··" };
+  var CONDITIONS = ["hushed ice", "silver rain", "thawing wind", "penance fog", "low hail, 3 stones", "snow without stain", "sleet, unjudging", "distant wolves, 1 echo"];
+  var PENANCE = ["3 hail / 1 thawing wind", "2 flake / 4 silver rain", "1 bolt / silence", "7 sleet / 0 judgement", "infinite drizzle", "1 frozen heartbeat"];
+  function morseWord(w) {
+    return w.toLowerCase().split("").map(function (c) { return MORSE[c] || ""; }).filter(Boolean).join(" ");
+  }
+  function makeWeathergram(text) {
+    var d = new Date();
+    var stamp = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+    var clean = (text || "").trim().replace(/\s+/g, " ");
+    var words = clean.split(" ").filter(Boolean);
+    var subject = words.length ? words.slice(0, 6).join(" ").toUpperCase() : "UNSPOKEN";
+    var initial = words.length ? (words[0].replace(/[^a-zA-Z]/g, "").toUpperCase().charAt(0) || "S") : "S";
+    var abs = ABS[Math.floor(Math.random() * ABS.length)];
+    var cond = CONDITIONS[Math.floor(Math.random() * CONDITIONS.length)];
+    var pen = PENANCE[Math.floor(Math.random() * PENANCE.length)];
+    var firstWord = (words[0] || "silence").replace(/[^a-zA-Z]/g, "") || "silence";
+    var residue = morseWord(firstWord.slice(0, 7));
+    return [
+      "WEATHERGRAM // " + stamp + " // STATION 7c4a54",
+      'CONFESSION RECEIVED: "' + (clean ? (clean.length > 110 ? clean.slice(0, 110) + "…" : clean) : "(four walls, no words)") + '"',
+      "SUBJECT CLASS: " + initial + "  ·  WORDS: " + words.length,
+      "",
+      "WEATHER READING:",
+      '"' + abs + '"',
+      "",
+      "CONDITIONS: " + cond,
+      "PENANCE: " + pen,
+      "PHONETIC RESIDUE: " + residue,
+      "SIGNAL: GNUTELLA NODES HOLDING HANDS BENEATH THE SURFACE",
+      "",
+      "— transcribed by Penitence Phonetics. the weather is willing to carry it."
+    ].join("\n");
+  }
+  function typeOut(str) {
+    clearInterval(tgTimer);
+    if (reduce) { tgOut.textContent = str; return; }
+    tgOut.textContent = "";
+    var i = 0;
+    tgTimer = setInterval(function () {
+      i += 4;
+      if (i >= str.length) { tgOut.textContent = str; clearInterval(tgTimer); }
+      else tgOut.textContent = str.slice(0, i);
+    }, 12);
+  }
+  $("#btnWg").addEventListener("click", function () {
+    var text = sinEl.value;
+    confN++; confEl.textContent = confN;
+    typeOut(makeWeathergram(text));
+    blip(520, 0.09, 0.04, "square");
+  });
+
+  /* ---- "I am sorry" button ---- */
+  var puddle = $("#puddle"), sorryNote = $("#sorryNote"), recFlash = $("#recFlash");
+  $("#sorryBtn").addEventListener("click", function () {
+    puddle.classList.remove("hide");
+    puddle.classList.add("drip");
+    sorryNote.textContent = "the button has no visible effect. a glistening shadow drips from it onto the floor — a quiet puddle of regret.";
+    if (Math.random() < 0.3) {
+      recFlash.classList.add("on");
+      setTimeout(function () { recFlash.classList.remove("on"); }, 650);
+      setTimeout(function () { sorryNote.textContent = "some users report the screen briefly broadcasting footage of them through the webcam, for just a moment."; }, 700);
+    }
+  });
+  puddle.addEventListener("mouseenter", function () {
+    if (!puddle.classList.contains("drip")) return;
+    puddle.classList.remove("drip");
+    puddle.classList.add("hide");
+    sorryNote.textContent = "your mouse hovers over the puddle of regret. everything returns to normal.";
+    setTimeout(function () { puddle.classList.remove("hide"); }, 1800);
+  });
+
+  /* ================= LUMINOUS HAIL MARYS ================= */
+  var hissN = 0;
+  $$(".mary").forEach(function (m) {
+    m.addEventListener("click", function () {
+      hissN++;
+      $("#hissCount").textContent = "hisses recorded: " + hissN + " · the monitor is tired";
+      m.classList.remove("hiss", "lit-flash");
+      void m.offsetWidth;
+      m.classList.add("hiss", "lit-flash");
+      hissSound();
+      setTimeout(function () { m.classList.remove("hiss", "lit-flash"); }, 620);
+    });
+  });
+
+  /* ================= TUNDRA BOWLER (the third door) ================= */
+  var G = { lives: 10, matches: 0, your: 7, yetiIn: 3, digits: [0, 0, 0, 0, 0], sel: 2, rolling: false, over: false, blocked: false };
+  var elYour = $("#yourNum"), elMatch = $("#matchNum"), elLives = $("#livesNum"), elYeti = $("#yetiNum");
+  var holeEls = $$("#holes .hole"), ball = $("#ball"), lane = $("#lane"), laneMsg = $("#laneMsg");
+  var gameLog = $("#gameLog"), gameOver = $("#gameOver"), goTitle = $("#goTitle"), goText = $("#goText");
+  var yetiEl = $("#yeti"), yetiBall = $("#yetiBall"), wolves = $("#wolves"), laneSnow = $("#laneSnow");
+  var MISSES = ["swallowed by a hole where ice gave way to oblivion.", "the ball meanders… and is gone.", "the yeti did not even move."];
+
+  (function () {
+    var h = "";
+    for (var i = 0; i < 26; i++) {
+      h += '<i style="left:' + Math.round(Math.random() * 100) + '%;animation-duration:' + (Math.random() * 3 + 2.4).toFixed(1) + 's;animation-delay:' + (-Math.random() * 5).toFixed(1) + 's;--drift:' + Math.round(Math.random() * 30 - 15) + 'px"></i>';
+    }
+    laneSnow.innerHTML = h;
+  })();
+
+  function gLog(t) { gameLog.innerHTML = t; }
+  function gMsg(t, kind) {
+    laneMsg.textContent = t;
+    laneMsg.classList.remove("good", "bad");
+    if (kind) laneMsg.classList.add(kind);
+  }
+  function updateBoard() {
+    elYour.textContent = G.your;
+    elMatch.textContent = G.matches + " / 10";
+    elLives.textContent = G.lives;
+    elLives.className = G.lives <= 3 ? "warn" : "";
+    elYeti.textContent = G.yetiIn;
+    elYeti.className = G.yetiIn === 1 ? "warn" : "";
+  }
+  function setScores(digits) {
+    G.digits = digits;
+    holeEls.forEach(function (h, i) {
+      h.querySelector("span").textContent = digits[i];
+      h.classList.remove("hit", "miss", "new", "sel");
+      void h.offsetWidth;
+      h.classList.add("new");
+    });
+  }
+  function rollDigits() {
+    var d = [];
+    for (var i = 0; i < 5; i++) d.push(Math.floor(Math.random() * 10));
+    setScores(d);
+  }
+  function dxTo(i) {
+    var hr = holeEls[i].getBoundingClientRect(), br = ball.getBoundingClientRect();
+    return { dx: (hr.left + hr.width / 2) - (br.left + br.width / 2), dy: (hr.top + hr.height / 2) - (br.top + br.height / 2) };
+  }
+  function resetGame() {
+    G.lives = 10; G.matches = 0; G.your = 1 + Math.floor(Math.random() * 9); G.yetiIn = 3;
+    G.sel = 2; G.rolling = false; G.over = false; G.blocked = false;
+    gameOver.hidden = true; gameOver.classList.remove("win");
+    yetiEl.classList.remove("roar", "hurl"); wolves.classList.remove("on"); lane.classList.remove("storm");
+    ball.className = "ball";
+    ball.style.transform = "";
+    ball.style.setProperty("--dx", "0px");
+    ball.style.setProperty("--dy", "0px");
+    rollDigits();
+    holeEls.forEach(function (x, k) { x.classList.toggle("sel", k === G.sel); });
+    updateBoard();
+    gMsg("ROLL OR SCREAM? YOUR MOVE, TRAVELER.");
+    gLog("The endless game begins. <b>" + G.your + "</b> is your number. <b>10</b> exact matches to win; <b>10</b> lives to lose.");
+  }
+  function showGO(win) {
+    gameOver.hidden = false;
+    gameOver.classList.toggle("win", win);
+    if (win) {
+      goTitle.textContent = "THE YETI BOWS";
+      goText.textContent = "Ten exact matches. The scoreboard breathes again and the frozen chasm is briefly, impossibly warm. You rolled. You screamed. You won. The ancient tundra bowlers are one step closer to God.";
+      blip(660, 0.15, 0.05); setTimeout(function () { blip(880, 0.25, 0.05); }, 160);
+    } else {
+      goTitle.textContent = "YETI HOWL";
+      goText.textContent = "A chilling YETI HOWL sounds, signaling game over. You'll have to start again! Remember, as it is in nature — never mess with an Abominable Snowman.";
+      yetiEl.classList.add("roar");
+      howl();
+    }
+  }
+  function checkEnd() {
+    if (G.lives <= 0) { G.over = true; G.rolling = false; showGO(false); return true; }
+    if (G.matches >= 10) { G.over = true; G.rolling = false; showGO(true); return true; }
+    return false;
+  }
+  function advanceYeti() {
+    if (G.over) return;
+    G.yetiIn--;
+    if (G.yetiIn <= 0) {
+      if (G.blocked) {
+        G.blocked = false;
+        gMsg("THE YETI WINDS UP — YOUR SCREAM BLINDS ITS PERFECT STRIKE.", "good");
+        gLog("The Yeti's perfect strike misses. Your scream is still hanging in the cold air.");
+        blip(300, 0.25, 0.05, "sine");
+      } else {
+        G.lives--;
+        yetiEl.classList.add("hurl");
+        yetiBall.classList.remove("fly"); void yetiBall.offsetWidth; yetiBall.classList.add("fly");
+        gMsg("PERFECT STRIKE FROM ACROSS THE FROZEN CHASM!", "bad");
+        gLog("The yeti-like creature throws a perfect strike from across the frozen chasm. <b>−1 life</b>.");
+        blip(150, 0.3, 0.07, "sawtooth");
+        setTimeout(function () { yetiEl.classList.remove("hurl"); yetiBall.classList.remove("fly"); }, 820);
+      }
+      G.yetiIn = 3;
+    }
+    updateBoard();
+  }
+  function roll() {
+    if (G.rolling || G.over) return;
+    G.rolling = true;
+    var i = G.sel, hit = G.digits[i] === G.your;
+    var m = dxTo(i);
+    ball.classList.remove("swallowed", "strike", "air");
+    ball.style.setProperty("--dx", m.dx + "px");
+    ball.style.setProperty("--dy", m.dy + "px");
+    ball.style.transform = "translate(" + m.dx + "px," + m.dy + "px)";
+    gMsg("THE BALL MEANDERS DOWN THE LANE…");
+    blip(210, 0.5, 0.035, "sine");
+    setTimeout(function () {
+      var h = holeEls[i];
+      if (hit) {
+        G.matches++; G.lives = Math.min(10, G.lives + 1);
+        h.classList.add("hit"); ball.classList.add("strike");
+        gMsg("EXACT MATCH — THE SCOREBOARD EXHALES. (+1 LIFE)", "good");
+        gLog("Digit <b>" + G.your + "</b> matched! The scoreboard gives a life back. Matches: <b>" + G.matches + "/10</b>.");
+        blip(880, 0.1, 0.05); setTimeout(function () { blip(1180, 0.14, 0.05); }, 90);
+      } else {
+        G.lives--;
+        h.classList.add("miss"); ball.classList.add("swallowed");
+        gMsg(MISSES[Math.floor(Math.random() * MISSES.length)].toUpperCase(), "bad");
+        gLog("No match in hole <b>" + (i + 1) + "</b> — digit " + G.digits[i] + ", your number " + G.your + ". A life falls through the ice.");
+        blip(130, 0.22, 0.06, "sawtooth");
+      }
+      updateBoard();
+      setTimeout(function () {
+        ball.className = "ball air";
+        ball.style.transform = "";
+        ball.style.setProperty("--dx", "0px");
+        ball.style.setProperty("--dy", "0px");
+        requestAnimationFrame(function () { requestAnimationFrame(function () { ball.classList.remove("air"); }); });
+        advanceYeti();
+        if (checkEnd()) return;
+        rollDigits();
+        holeEls.forEach(function (x, k) { x.classList.toggle("sel", k === G.sel); });
+        G.rolling = false;
+      }, 620);
+    }, 760);
+  }
+  function scream() {
+    if (G.rolling || G.over) return;
+    G.rolling = true;
+    G.blocked = true;
+    lane.classList.remove("storm"); void lane.offsetWidth; lane.classList.add("storm");
+    setTimeout(function () { lane.classList.remove("storm"); }, 620);
+    if (Math.random() < 0.35) {
+      wolves.classList.add("on");
+      setTimeout(function () { wolves.classList.remove("on"); }, 2800);
+    }
+    gMsg("YOU SCREAM INTO THE CHASM — SNOW BEGINS.", "good");
+    gLog("You scream. A new wave of Yeti screams and snow begins. The five digits reroll, and the next perfect strike is blinded.");
+    blip(240, 0.2, 0.06, "sawtooth");
+    rollDigits();
+    holeEls.forEach(function (x, k) { x.classList.toggle("sel", k === G.sel); });
+    setTimeout(function () {
+      advanceYeti();
+      if (checkEnd()) return;
+      G.rolling = false;
+    }, 500);
+  }
+  holeEls.forEach(function (h, i) {
+    h.addEventListener("click", function () {
+      if (G.rolling || G.over) return;
+      G.sel = i;
+      holeEls.forEach(function (x, k) { x.classList.toggle("sel", k === i); });
+      gMsg("AIM: ICE HOLE " + (i + 1) + " — DIGIT " + G.digits[i] + ". ROLL OR SCREAM?");
+      blip(700 + i * 30, 0.05, 0.03);
+    });
+  });
+  $("#btnRoll").addEventListener("click", roll);
+  $("#btnScream").addEventListener("click", scream);
+  $("#btnRestart").addEventListener("click", function () { resetGame(); });
+  resetGame();
+
+  /* ================= THE FIVE HALLS ================= */
+  /* Hall I — Vinyl Vegetation */
+  var waterN = 0;
+  var vineEls = $$(".vines path"), vineDots = $$(".vines circle");
+  var discEl = $(".vinyl .disc");
+  $("#btnWater").addEventListener("click", function () {
+    if (waterN < vineEls.length) {
+      vineEls[waterN].classList.add("on");
+      if (vineDots[waterN]) vineDots[waterN].classList.add("on");
+      waterN++;
+      $("#vineStat").innerHTML = "VINES: <b>" + waterN + "</b>/" + vineEls.length;
+      discEl.style.animationDuration = Math.max(1.1, 3.6 - waterN * 0.4) + "s";
+      blip(420 + waterN * 60, 0.09, 0.035, "sine");
+      if (waterN >= vineEls.length) { this.disabled = true; this.textContent = "fully overgrown"; }
+    }
+  });
+
+  /* Hall II — Dynamite Dentures */
+  var dent = $("#dentures"), dentN = 0, recTag = $("#recTag");
+  $("#btnDentures").addEventListener("click", function () {
+    if (dent.classList.contains("boom")) return;
+    recTag.classList.add("on");
+    dent.classList.add("boom");
+    dentN++;
+    $("#dentureStat").innerHTML = "CLATTERS: <b>" + dentN + "</b>";
+    for (var i = 0; i < 4; i++) {
+      (function (k) { setTimeout(function () { blip(1300 + Math.random() * 1700, 0.05, 0.05, "square"); }, k * 75); })(i);
+    }
+    setTimeout(function () { dent.classList.remove("boom"); recTag.classList.remove("on"); }, 1100);
+  });
+
+  /* Hall III — Gravel Gaze Gallery */
+  var gravel = $("#gravelStage"), gazeOn = false, stones = $$("#gravelStage .stone");
+  function gazeStat() {
+    var lit = $$("#gravelStage .stone.lit").length;
+    $("#gazeStat").innerHTML = "STONES LIT: <b>" + lit + "</b>/" + stones.length;
+    if (lit >= 3) gravel.classList.add("gaze-on");
+  }
+  stones.forEach(function (s) {
+    s.addEventListener("click", function () {
+      s.classList.toggle("lit");
+      gazeStat();
+      blip(520 + Math.random() * 200, 0.06, 0.03, "sine");
+    });
+  });
+  $("#btnGaze").addEventListener("click", function () {
+    gazeOn = !gazeOn;
+    gravel.classList.toggle("gaze-on", gazeOn);
+    this.textContent = gazeOn ? "close your eyes" : "gaze at the gravel";
+  });
+
+  /* Hall IV — Banana Frenzy */
+  var nana = $("#nanaStage"), peeled = false, dope = 100, dopeTimer = null;
+  $("#btnBanana").addEventListener("click", function () {
+    peeled = !peeled;
+    nana.classList.toggle("peeled", peeled);
+    this.textContent = peeled ? "unpeel again" : "unpeel";
+    for (var i = 0; i < 6; i++) {
+      (function () {
+        var s = document.createElement("span");
+        s.className = "spark";
+        s.textContent = ["✦", "✧", "★", "✶", "!"][Math.floor(Math.random() * 5)];
+        s.style.left = (20 + Math.random() * 60) + "%";
+        s.style.top = (25 + Math.random() * 40) + "%";
+        nana.appendChild(s);
+        setTimeout(function () { s.remove(); }, 1000);
+      })();
+    }
+    clearInterval(dopeTimer);
+    if (peeled) {
+      dope = 100;
+      blip(760, 0.07, 0.035, "triangle");
+      dopeTimer = setInterval(function () {
+        dope = Math.min(1e9, Math.round(dope * (1.5 + Math.random() * 1.4)));
+        var el = $("#dopamine b");
+        if (el) {
+          el.textContent = dope >= 1e9 ? "SATURATED" : dope.toLocaleString("en-US") + "%";
+          if (dope >= 1e9) clearInterval(dopeTimer);
+        }
+      }, 170);
+    } else {
+      $("#dopamine").innerHTML = "DOPAMINE: <b>100%</b>";
+    }
+  });
+
+  /* Hall V — Live Action Graffiti Spamming */
+  var typer = $("#typer"), tipStat = $("#tipStat");
+  var PHRASES = [
+    "I am writing this sentence for you and I will not stop. ",
+    "The wall is longer than the sentence and the sentence is longer than the wall. ",
+    "Somewhere a man is typing one infinite sentence and that man is me and that sentence is this one. ",
+    "You are reading the wall as fast as I can spray it. ",
+    "The city is a cache and the cache is full of slugs. ",
+    "Roll or scream? Your turn, traveler. ",
+    "My friends have disappeared, but the wall is still here. "
+  ];
+  var charCount = 0, tipSpeed = 1, typeI = 0, curPhrase = 0;
+  function typeTick() {
+    for (var i = 0; i < Math.max(1, tipSpeed); i++) {
+      var p = PHRASES[curPhrase];
+      if (typeI >= p.length) { typeI = 0; curPhrase = (curPhrase + 1) % PHRASES.length; p = PHRASES[curPhrase]; }
+      typer.textContent += p.charAt(typeI++);
+      charCount++;
+      if (typer.textContent.length > 330) typer.textContent = typer.textContent.slice(-260);
+    }
+    tipStat.innerHTML = "SPEED: <b>" + tipSpeed + "×</b> · CHARS: <b>" + charCount.toLocaleString("en-US") + "</b>";
+  }
+  if (reduce) {
+    typer.textContent = PHRASES.join("");
+  } else {
+    setInterval(function () { if (!document.hidden) typeTick(); }, 55);
+  }
+  $("#btnTip").addEventListener("click", function () {
+    tipSpeed = Math.min(12, tipSpeed + 1);
+    blip(820 + tipSpeed * 45, 0.06, 0.04);
+    $("#tipStat").innerHTML = "SPEED: <b>" + tipSpeed + "×</b> · CHARS: <b>" + charCount.toLocaleString("en-US") + "</b>";
+  });
+
+  /* ================= OCTOPUS CITY ================= */
+  var WHISPERS = [
+    'node <b>::1</b> answers: “IPv6 was never a protocol. It was a nerve.”',
+    'node <b>fe80::7c4a</b> whispers: “the octopus remembers your hand. it remembers all hands.”',
+    'node <b>2001:db8::88</b>: “web3 overused the neurons. the city went extinct and kept walking.”',
+    'node <b>gnutella://0</b>: “my forgotten half-echoes haunt you. its nodes held hands beneath the surface.”',
+    'node <b>dead:0</b>: “the protocol is dead. long live the corpse.”',
+    'node <b>tundra.9</b>: “cold coffee. cold chasm. the city types with eight hands.”',
+    'node <b>7c4a:54</b>: “honeyed lead is impossible until you see it glowing in every browser tab late at night.”',
+    'node <b>octo.1</b>: “secrets are just unindexed packets. scream them into the subnet.”'
+  ];
+  var nodeEls = $$(".octo-stage .node");
+  nodeEls.forEach(function (n, i) {
+    n.addEventListener("click", function () {
+      $("#octoWhisper").innerHTML = WHISPERS[i % WHISPERS.length];
+      blip(460 + i * 45, 0.08, 0.035, "sine");
+    });
+  });
+
+  /* ================= CACHE-DWELLING WEB-SLUG ================= */
+  var slugState = { fed: 0, sugar: 0, trapped: 0 };
+  try {
+    var saved = JSON.parse(localStorage.getItem("stb_slug") || "null");
+    if (saved && typeof saved === "object") {
+      slugState.fed = saved.fed || 0; slugState.sugar = saved.sugar || 0; slugState.trapped = saved.trapped || 0;
+    }
+  } catch (e) {}
+  var slugWrap = $("#slugWrap"), slugLogEl = $("#slugLog"), cookieEls = $$(".cookie");
+  function saveSlug() { try { localStorage.setItem("stb_slug", JSON.stringify(slugState)); } catch (e) {} }
+  function renderSlug() {
+    $("#slugFed").textContent = slugState.fed;
+    $("#slugSugar").textContent = slugState.sugar;
+    $("#slugTrapped").textContent = slugState.trapped;
+    slugWrap.style.setProperty("--s", (1 + Math.min(slugState.fed, 14) * 0.045).toFixed(3));
+    cookieEls.forEach(function (c, i) {
+      c.classList.toggle("slimed", slugState.fed > i);
+      c.classList.toggle("eaten", slugState.fed > i + 6);
+    });
+  }
+  var FEEDS = {
+    "999": ["MIMIC status accepted. The slug swells by one sugary byte.", "The slug secretes adhesive slime into an old cookie.", "A fresh page request is trapped like a sticky spider web on an abandoned screen."],
+    "418": ["I'M A TEAPOT — the slug weeps steam and drinks the steam.", "A rare response! The slug purrs in an obsolete HTTP dialect."],
+    "451": ["UNAVAILABLE FOR LEGAL REASONS. The slug files this under forbidden sugar.", "The slug hides a cookie behind a tiny brick wall."],
+    "7c9": ["HONEYED LEAD — the slug glows mauve for a moment. Impossible, until you see it.", "The slug dreams in #7c4a54."]
+  };
+  function feedSlug(code) {
+    slugState.fed++; slugState.trapped++; slugState.sugar += 1 + Math.floor(Math.random() * 3);
+    var arr = FEEDS[code];
+    var line = arr[Math.floor(Math.random() * arr.length)];
+    slugLogEl.innerHTML = "<b>" + code + "</b> → " + line + " <b>(fed " + slugState.fed + "×, trapped " + slugState.trapped + ")</b>";
+    renderSlug(); saveSlug();
+    blip(660 + Math.random() * 120, 0.06, 0.03, "triangle");
+  }
+  $("#btnFeed999").addEventListener("click", function () { feedSlug("999"); });
+  $("#btnFeed418").addEventListener("click", function () { feedSlug("418"); });
+  $("#btnFeed451").addEventListener("click", function () { feedSlug("451"); });
+  $("#btnFeed7c9").addEventListener("click", function () { feedSlug("7c9"); });
+  $("#btnHarvest").addEventListener("click", function () {
+    if (slugState.sugar === 0 && slugState.fed === 0) {
+      slugLogEl.textContent = "Nothing to harvest. The slug is sleeping in an old cookie.";
+      return;
+    }
+    var h = slugState.sugar;
+    slugState.sugar = 0; slugState.fed = 0; slugState.trapped = 0;
+    slugLogEl.innerHTML = "At twilight you harvest <b>" + h + "</b> sugary remnants from your memory cache. Ad corruption held at bay. The slug curls up, small again.";
+    renderSlug(); saveSlug();
+    blip(520, 0.12, 0.04, "sine");
+  });
+  renderSlug();
+})();
+</script>
+
+</body>
+</html>
