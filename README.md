@@ -3,7 +3,9 @@
 An original, schizo-charged net-art site built entirely from the opinions of a local
 questionable model (`incelgpt-v2-nemo-12b-Q4_K_M.gguf` on `127.0.0.1:8080`, temperature cranked to **1.9–1.95**).
 
-Open `index.html` in a browser. Everything is local — no external requests.
+### 👉 [Enter the third door — open the live site](https://myky-open.github.io/sacred-tundra-bowling/)
+
+Or open `index.html` in a browser. Everything is local — no external requests.
 
 ## What the oracle said → what got built
 
